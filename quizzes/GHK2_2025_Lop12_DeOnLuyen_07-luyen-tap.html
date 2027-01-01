@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KIỂM TRA GIỮA KÌ II - TOÁN 12 Đề ôn luyện số 7 -- Năm học 2024 - 2025 - Luyện tập</title>
+    <style>
+        * { box-sizing: border-box; }
+        [hidden] { display: none !important; }
+        body { margin: 0; font-family: Arial, sans-serif; background: #f7fbff; color: #1c2b3a; line-height: 1.6; }
+ 
+        .topbar { position: sticky; top: 0; z-index: 50; background: #1e88e5; color: #fff; padding: 8px 14px 6px; box-shadow: 0 2px 6px rgba(30,136,229,.25); }
+        .topbar .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; max-width: 820px; margin: auto; }
+        .topbar h1 { margin: 0; font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+        .stats { font-size: 13px; opacity: .95; }
+        .bar { max-width: 820px; margin: 6px auto 0; height: 6px; background: rgba(255,255,255,.35); border-radius: 3px; overflow: hidden; }
+        .bar > i { display: block; height: 100%; width: 0; background: #fff; transition: width .3s; }
+        .tbtn { background: #fff; color: #1565c0; border: none; border-radius: 4px; padding: 5px 12px; font-weight: bold; cursor: pointer; font-size: 13px; }
+        .tbtn:hover { background: #e3f0fb; }
+ 
+        main { max-width: 820px; margin: auto; padding: 14px; }
+        details.settings { background: #fff; border: 1px solid #b3d4fc; border-radius: 6px; padding: 8px 12px; margin-bottom: 14px; }
+        details.settings summary { cursor: pointer; font-weight: bold; color: #1565c0; }
+        .setrow { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 10px 0 6px; font-size: 14px; }
+        .setrow label { cursor: pointer; }
+        .setbtns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+        .sbtn { background: #1e88e5; color: #fff; border: none; border-radius: 4px; padding: 7px 14px; cursor: pointer; font-weight: bold; }
+        .sbtn:hover { background: #1565c0; }
+        .sbtn.warn { background: #ef6c00; }
+        .sbtn.warn:hover { background: #e65100; }
+        #note { font-size: 12px; color: #8a5a00; margin-top: 6px; min-height: 1em; }
+ 
+        h3.parttitle { color: #1565c0; border-bottom: 2px solid #b3d4fc; padding-bottom: 5px; margin: 26px 0 12px; text-transform: uppercase; font-size: 17px; }
+ 
+        .question { background: #eef6fc; border: 2px solid #b3d4fc; border-radius: 6px; padding: 14px; margin-bottom: 16px; overflow-x: auto; }
+        .question:not(.shown) { display: none; }
+        .question.s-correct { border-color: #28a745; }
+        .question.s-wrong { border-color: #dc3545; }
+        .question.s-partial { border-color: #ff9800; }
+        .hide-done .question.done-hide { display: none; }
+        .qtext { margin-bottom: 12px; word-wrap: break-word; }
+        mjx-container { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+ 
+        #moreWrap { text-align: center; margin: 6px 0 26px; }
+        #moreBtn { background: #fff; color: #1565c0; border: 2px dashed #1e88e5; border-radius: 6px; padding: 10px 22px; font-weight: bold; cursor: pointer; }
+        #moreBtn:hover { background: #e3f0fb; }
+ 
+        .opt { display: flex; gap: 8px; align-items: flex-start; background: #fff; border: 1px solid #b3d4fc; border-radius: 4px; padding: 9px 11px; margin: 7px 0; cursor: pointer; transition: .2s; }
+        .opt:hover:not(.locked) { background: #e3f0fb; border-color: #1e88e5; }
+        .opt:focus-visible, .tfb button:focus-visible { outline: 3px solid #ff9800; outline-offset: 1px; }
+        .opt.locked { cursor: default; }
+        .opt.locked:not(.correct):not(.wrong) { opacity: .55; }
+        .opt.correct { background: #d4edda; border-color: #28a745; color: #155724; }
+        .opt.wrong { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+        .lab { font-weight: bold; min-width: 1.7em; }
+        .ob { flex: 1; min-width: 0; overflow-x: auto; }
+ 
+        .tfrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; background: #fff; border: 1px solid #b3d4fc; border-radius: 4px; padding: 8px 10px; margin: 7px 0; }
+        .tfrow.r-ok { border-color: #28a745; }
+        .tfrow.r-bad { border-color: #dc3545; }
+        .tfc { flex: 1 1 60%; min-width: 0; overflow-x: auto; }
+        .tfb { display: flex; gap: 8px; }
+        .tfb button { padding: 6px 16px; font-weight: bold; border: 2px solid #b3d4fc; background: #fff; border-radius: 5px; cursor: pointer; }
+        .tfb button:hover:not(:disabled) { background: #e3f0fb; }
+        .tfb button:disabled { cursor: default; }
+        .tfb button.correct { background: #d4edda; border-color: #28a745; color: #155724; }
+        .tfb button.wrong { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+ 
+        .shortrow { display: flex; gap: 8px; flex-wrap: wrap; }
+        .sans { width: 190px; max-width: 100%; padding: 9px 12px; font-size: 18px; font-weight: bold; border: 2px solid #1e88e5; border-radius: 5px; color: #1565c0; }
+        .sans.correct { background: #d4edda; border-color: #28a745; color: #155724; }
+        .sans.wrong { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+        .chk { background: #ffc107; border: none; border-radius: 5px; padding: 0 18px; font-weight: bold; cursor: pointer; min-height: 42px; }
+        .chk:disabled { background: #ccc; cursor: default; }
+        .true-ans { margin-top: 10px; color: #28a745; font-weight: bold; }
+ 
+        .fb { margin-top: 8px; font-weight: bold; min-height: 1.2em; }
+        .f-correct { color: #28a745; } .f-wrong { color: #dc3545; } .f-partial { color: #ef6c00; }
+        .qtools { margin-top: 6px; }
+        .sol-btn { background: #17a2b8; color: #fff; border: none; border-radius: 4px; padding: 6px 14px; cursor: pointer; font-weight: bold; }
+        .sol-btn:hover { background: #138496; }
+        .solution-box { display: none; margin-top: 12px; padding: 14px; background: #e8f4fc; border-left: 5px solid #0288d1; border-radius: 4px; overflow-x: auto; }
+ 
+        .modal { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 100; display: none; align-items: center; justify-content: center; padding: 14px; }
+        .modal.open { display: flex; }
+        .mbox { background: #fff; border-radius: 10px; width: 100%; max-width: 440px; padding: 22px 22px 18px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,.35); max-height: 92vh; overflow-y: auto; }
+        .mbox h2 { margin: 0 0 4px; color: #1565c0; }
+        .bigscore { font-size: 40px; font-weight: bold; color: #e53935; line-height: 1.2; }
+        .pct { font-size: 18px; color: #555; margin-bottom: 6px; }
+        #sumMsg { margin: 4px 0 10px; color: #333; }
+        .plist { list-style: none; padding: 0; margin: 10px 0 14px; text-align: left; }
+        .plist li { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px dashed #cfe0f1; padding: 6px 0; font-size: 14px; }
+        .mbtns { display: flex; flex-direction: column; gap: 8px; }
+ 
+        /* --- SVG / ẢNH + KHUNG ZOOM DÙNG CHUNG (khung tự co giãn, không đặt chiều cao cố định) --- */
+        :root {
+            --zoom-accent: #1e88e5; --zoom-accent-hover: #1565c0;
+            --zoom-border: #b3d4fc; --zoom-bar-bg: #eef6fc; --zoom-max-h: none;
+        }
+        svg { max-width: 100%; height: auto; display: block; margin: 10px auto; overflow: visible; }
+        svg text { font-family: Arial, sans-serif; }
+        img { max-width: 100%; height: auto; }
+        .zoom-container { display: flex; align-items: flex-start; gap: 10px; margin: 15px 0; }
+        .zoom-viewport {
+            flex: 1 1 auto; min-width: 0;
+            overflow: auto; -webkit-overflow-scrolling: touch;
+            border: 1px solid var(--zoom-border); border-radius: 4px; background: #fff;
+            box-sizing: border-box; padding: 4px;
+        }
+        /* chỉ giới hạn chiều cao và giữ cuộn bên trong khi ảnh đang được phóng to */
+        .zoom-viewport.can-pan { cursor: grab; max-height: var(--zoom-max-h); overscroll-behavior: contain; }
+        .zoom-viewport.dragging { cursor: grabbing; user-select: none; }
+        .zoom-toolbar { display: flex; flex-direction: column; gap: 5px; background: var(--zoom-bar-bg); padding: 5px; border-radius: 4px; border: 1px solid var(--zoom-border); flex-shrink: 0; }
+        .zoom-btn { background: var(--zoom-accent); color: #fff; border: none; padding: 6px 10px; font-size: 14px; border-radius: 4px; cursor: pointer; transition: background .2s, opacity .2s; white-space: nowrap; }
+        .zoom-btn:hover:not(:disabled) { background: var(--zoom-accent-hover); }
+        .zoom-btn:disabled { background: #ccc; cursor: not-allowed; opacity: .6; }
+        .zoom-media { display: block; margin: 0 auto; max-width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
+        .zoom-media.zoomed { width: var(--zw) !important; max-width: none !important; height: auto !important; }
+        /* --- BẢNG DÀI: bọc trong khung cuộn ngang, không làm tràn lề --- */
+        .table-scroll { display: block; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; margin: 10px 0; }
+        .table-scroll > table { margin: 0; max-width: 100%; border-collapse: collapse; }
+        .table-scroll th, .table-scroll td { overflow-wrap: break-word; }
+        /* .table-responsive do TeX2HTML tạo ra: trước đây chỉ mẫu làm bài có CSS này nên bảng rộng bị tràn ở trình chiếu / luyện tập */
+        .table-responsive { display: block; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; margin: 15px 0; }
+        /* --- BẢNG RỘNG TRÊN ĐIỆN THOẠI: gợi ý vuốt ngang, cột đầu cố định, xem toàn màn hình --- */
+        .tbl-box { position: relative; margin: 12px 0; max-width: 100%; min-width: 0; }
+        .tbl-box > .tbl-wrap { position: relative; }
+        .tbl-box .table-responsive, .tbl-box .table-scroll { margin: 0; }
+        .tbl-hint { display: none; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 4px; font-size: 12.5px; color: #5f7b94; }
+        .tbl-box.has-scroll > .tbl-hint { display: flex; }
+        .tbl-open { font: inherit; font-size: 12.5px; padding: 4px 10px; border-radius: 14px; border: 1px solid var(--zoom-border); background: var(--zoom-bar-bg); color: var(--zoom-accent-hover); cursor: pointer; white-space: nowrap; }
+        .tbl-fade { display: none; position: absolute; top: 0; right: 0; bottom: 0; width: 30px; pointer-events: none; background: linear-gradient(to right, rgba(255,255,255,0), rgba(120,140,160,.28)); }
+        .tbl-box.has-scroll:not(.at-end) .tbl-fade { display: block; }
+        .tbl-box.has-scroll table.sticky-first tr > :first-child { position: sticky; left: 0; z-index: 2; background: #fff; box-shadow: 2px 0 4px -2px rgba(0,0,0,.35); }
+        @media (max-width: 600px) {
+            .tbl-box td, .tbl-box th { font-size: 14px; padding: 4px 7px !important; }
+        }
+        #tblOverlay { position: fixed; inset: 0; z-index: 99999; background: #fff; display: none; flex-direction: column; }
+        #tblOverlay.open { display: flex; }
+        .tbl-ov-bar { display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: var(--zoom-bar-bg); border-bottom: 1px solid var(--zoom-border); }
+        .tbl-ov-bar .ttl { flex: 1; min-width: 0; font-size: 13px; font-weight: bold; color: #333; }
+        .tbl-ov-body { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 10px; touch-action: pan-x pan-y; }
+        .tbl-ov-body table { margin: 0; width: auto; max-width: none; border-collapse: collapse; font-size: calc(15px * var(--tbl-s, 1)); }
+        .tbl-ov-body td, .tbl-ov-body th { font-size: inherit !important; padding: 5px 9px; }
+
+        
+        /* ===== Bổ sung của bộ chuyển đổi TeX2HTML (PyQt6) ===== */
+        .tp { margin: 6px 0; }
+        .center { text-align: center; }
+        /* Huy hiệu mức độ khó (suy ra từ ID câu hỏi, HTML bài giảng) */
+        .lvl { display: inline-block; margin-left: 8px; padding: 1px 10px; border-radius: 12px; border: 1px solid; font-size: 12px; font-weight: bold; line-height: 1.6; white-space: nowrap; vertical-align: middle; cursor: help; }
+        .lvl .dots { letter-spacing: 1px; margin-right: 4px; }
+        .lvl.lv1 { background: #e6f4ea; border-color: #34a853; color: #1b6b32; }
+        .lvl.lv2 { background: #e3f0fb; border-color: #4a90d9; color: #0d47a1; }
+        .lvl.lv3 { background: #fff3e0; border-color: #fb8c00; color: #8a4b00; }
+        .lvl.lv4 { background: #fdeaea; border-color: #e53935; color: #a31515; }
+        .figure svg, .figure img { max-width: 100%; height: auto; }
+        .fig-error { color: #b00020; border: 1px dashed #b00020; padding: 6px 10px; text-align: center; margin: 8px 0; font-size: 14px; }
+        .fbox { border: 1px solid currentColor; padding: 0 4px; }
+        blockquote { margin: 8px 20px; }
+        img { max-width: 100%; height: auto; }
+        ul, ol { margin: 6px 0; padding-left: 24px; }
+        ul.desc, li.cl { list-style: none; }
+        li.cl .lbl { font-weight: bold; margin-right: .4em; }
+        ol[class^="paren-"] { list-style: none; counter-reset: pc; padding-left: 2.2em; }
+        ol[class^="paren-"] > li { counter-increment: pc; position: relative; margin: 4px 0; }
+        ol[class^="paren-"] > li::before { position: absolute; left: -2.2em; width: 2em; text-align: right; font-weight: bold; }
+        ol.paren-a > li::before { content: counter(pc, lower-alpha) ")"; }
+        ol.paren-A > li::before { content: counter(pc, upper-alpha) ")"; }
+        ol.paren-i > li::before { content: counter(pc, lower-roman) ")"; }
+        ol.paren-I > li::before { content: counter(pc, upper-roman) ")"; }
+        ol.paren-1 > li::before { content: counter(pc, decimal) ")"; }
+        table.tex-table { border-collapse: collapse; margin: 8px auto; }
+        table.tex-table td { padding: 4px 10px; }
+        table.tex-table.bordered td { border: 1px solid #555; }
+        .tex-fa { margin: 0 .25em; font-style: normal; }
+        .nbox { border: 1px solid #b3d4fc; border-left: 4px solid #1e88e5; border-radius: 6px; margin: 8px 0; background: #f7fbff; text-align: left; }
+        .nbox-h { font-weight: bold; padding: 4px 10px; background: #e8f4fc; border-radius: 6px 6px 0 0; }
+        .nbox-b { padding: 2px 10px 6px; }
+        .nbox-sub { font-weight: normal; font-style: italic; }
+        .nbox.n-k-def { border-left-color: #1e88e5; }
+        .nbox.n-k-thm { border-left-color: #8e44ad; }
+        .nbox.n-k-note { border-left-color: #43a047; }
+        .nbox.n-k-warn { border-left-color: #e53935; }
+        .nbox.n-k-key { border-left-color: #fb8c00; }
+        .nbox.n-k-sum { border-left-color: #00838f; }
+        .nbox.n-k-try, .nbox.n-k-ask { border-left-color: #6d4c41; }
+
+
+ 
+        /* ---- THANH ĐIỀU HƯỚNG CỐ ĐỊNH Ở CUỐI TRANG (kèm footer) ---- */
+        body { padding-bottom: 64px; }
+        .question { scroll-margin-top: 84px; }
+        .question.flash { animation: flash 1.6s ease; }
+        @keyframes flash { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,152,0,0); } 30% { box-shadow: 0 0 0 6px rgba(255,152,0,.7); } }
+        .navbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: #fff; border-top: 2px solid #b3d4fc; box-shadow: 0 -2px 8px rgba(0,0,0,.08); padding: 6px 12px; }
+        .navin { max-width: 820px; margin: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .nbtn { background: #1e88e5; color: #fff; border: none; border-radius: 4px; padding: 6px 12px; font-weight: bold; cursor: pointer; font-size: 13px; white-space: nowrap; }
+        .nbtn:hover { background: #1565c0; }
+        .jump { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #1565c0; font-weight: bold; white-space: nowrap; }
+        .jump input { width: 62px; padding: 5px 6px; border: 2px solid #1e88e5; border-radius: 4px; font-size: 14px; text-align: center; }
+        .nav-credit { margin-left: auto; font-size: 12px; color: #5f7b94; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 40%; }
+        .nav-credit:empty { display: none; }
+        #tocModal .mbox { max-width: 540px; }
+        .tocleg { display: flex; flex-wrap: wrap; gap: 6px 10px; justify-content: center; margin: 8px 0 10px; font-size: 12px; }
+        .tocleg span { padding: 1px 9px; border: 2px solid; border-radius: 12px; }
+        .tocgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 7px; margin-bottom: 14px; }
+        .tocitem { min-height: 40px; border: 2px solid; border-radius: 6px; font-weight: bold; font-size: 15px; cursor: pointer; }
+        .tocitem:hover { filter: brightness(.94); }
+        .t-none { background: #e2eefb; border-color: #1e88e5; color: #0d47a1; }
+        .t-correct { background: #d4edda; border-color: #28a745; color: #155724; }
+        .t-wrong { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+        .t-partial { background: #fff3cd; border-color: #ff9800; color: #7a4b00; }
+        @media (max-width: 600px) {
+            main { padding: 10px; } .question { padding: 10px; } .tfc { flex-basis: 100%; }
+            body { padding-bottom: 92px; }
+            .navin { justify-content: center; }
+            .nav-credit { flex-basis: 100%; max-width: 100%; margin-left: 0; text-align: center; font-size: 11px; }
+        }
+    </style>
+ 
+    <script>
+        window.MathJax = {
+          tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']], processEscapes: true, macros: {"wideparen": ["\\overset{\\frown}{#1}", 1], "overarc": ["\\overset{\\frown}{#1}", 1]} },
+          startup: { typeset: false },
+          options: { enableMenu: false }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js"></script>
+<style>
+.lz-lock { position: fixed; inset: 0; z-index: 100000; display: none; align-items: center; justify-content: center; padding: 14px; background: rgba(0,0,0,.5); }
+.lz-lock.open { display: flex; }
+.lz-lock-box { background: #fff; color: #1c2b3a; width: 100%; max-width: 360px; border-radius: 10px; padding: 20px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,.35); font-family: Arial, sans-serif; }
+.lz-lock-box h4 { margin: 0 0 6px; color: #1565c0; font-size: 18px; }
+.lz-lock-box p { margin: 0 0 12px; font-size: 14px; color: #555; }
+.lz-lock-box input { width: 100%; box-sizing: border-box; padding: 10px; font-size: 16px; border: 2px solid #1e88e5; border-radius: 6px; }
+.lz-lock-box input.bad { border-color: #dc3545; animation: lzshake .3s; }
+.lz-lock-err { min-height: 1.3em; margin: 6px 0 2px; font-size: 13px; color: #dc3545; font-weight: bold; }
+.lz-lock-err.wait { color: #555; font-weight: normal; }
+.lz-lock-btns { display: flex; gap: 8px; margin-top: 8px; }
+.lz-lock-btns button { flex: 1; padding: 10px; border: none; border-radius: 6px; font-weight: bold; font-size: 15px; cursor: pointer; color: #fff; background: #1e88e5; }
+.lz-lock-btns button.cancel { background: #6c757d; }
+.lz-lock-btns button:disabled { opacity: .6; cursor: default; }
+.sol-locked { color: #6c757d; font-style: italic; }
+@keyframes lzshake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+</style>
+</head>
+<body>
+    <div class="topbar">
+        <div class="row">
+            <h1>KIỂM TRA GIỮA KÌ II - TOÁN 12 Đề ôn luyện số 7 -- Năm học 2024 - 2025</h1>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="stats" id="stStats"></span>
+                <button type="button" class="tbtn" id="btnResult">Kết quả</button>
+            </div>
+        </div>
+        <div class="bar"><i id="barFill"></i></div>
+    </div>
+ 
+    <main>
+        <details class="settings">
+            <summary>⚙ Tuỳ chọn luyện tập</summary>
+            <div class="setrow">
+                <label><input type="checkbox" id="optSQ"> Trộn thứ tự câu hỏi</label>
+                <label><input type="checkbox" id="optSC"> Trộn thứ tự phương án (phần 1)</label>
+                <label><input type="checkbox" id="optHide"> Ẩn các câu đã làm đúng</label>
+            </div>
+            <div class="setbtns">
+                <button type="button" class="sbtn" id="btnRetry">Làm lại câu chưa đúng</button>
+                <button type="button" class="sbtn warn" id="btnRestart">Làm lại từ đầu</button>
+            </div>
+            <div id="note"></div>
+        </details>
+ 
+        <section class="part" data-part="1" data-off="0" data-cont="0"><h3 class="parttitle">PHẦN 1. Câu trắc nghiệm nhiều phương án lựa chọn</h3><div class="qlist"><div class="question" id="q_P1_1" data-id="P1_1" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">1</span>:</b> Tính $I = \displaystyle\int\limits_0^1 \left(\mathrm{e}^x + 3\sqrt{x}\right)\mathrm{d}x$.</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$2 + \mathrm{e}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$1 + \mathrm{e}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$1 + \mathrm{e}^2$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$3$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="fp9AS7p9S9dtRAYJAkWfdmEYjM1l+fujfkmhvfucwbGIoXA3QnI0oAL3pyB2tW4kHwATEwBC1dQpXj+mDfnBXOy/oG1ix8yeo6HZrjIN/n1avJ2YySklWeEIpnxZUfPOGJTSillzyF1utdAMZLt/HOznMyZ+p0vLukxbPDFV2FLnEXqn00dAexE5IHYzRJZasFPfHMAbNdSMlj2Vu195pUjgp2fuw4YIvRRHu0r9skK3YaoifAjQIYkIbE4ky73+sI0O7CYm2Mfc6F+jFKg+sz07WUA7kurnec5EnF9tVWVRFieuIAD4w4piLwOGV/pQvp8deI6y5vuABYdsXmmmrT7/w6v7Hc3rrzQfj9weBfpxsiqVAA8="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_2" data-id="P1_2" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">2</span>:</b> Trong không gian $Oxyz$, mặt phẳng $(P)\colon x + y + z - 3 = 0$ đi qua điểm nào dưới đây?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$M(-1;-1;-1)$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$N(1;1;1)$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$P(-3;0;0)$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$Q(0;0;-3)$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="n17O+iB3Aq3q/bg12Y8XHrvdfcWsef24SqnZGKPGzlRDwDxbtepLexH7B93DxeNSKgoqY/WUmkOHVy2UxUuqEdQC+HY7nLyLA08+UziGMG0hZHeffXIf3mACPHI4Q5zGLNJ6HP2t/HqACGN3ocMJohxVrOo6K806QuVsDL6CV7tCsvJT/PTcKNdRTHAGlIrTsTYwwAQxT7GPUYg0fHXsgIipHfrLweNV14h/Rj/YY69UUXH7I7Ne4tMiWFs="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_3" data-id="P1_3" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">3</span>:</b> Trong không gian $Oxyz$, viết phương trình mặt phẳng trung trực của đoạn thẳng $AB$ với $A(1;1;-1)$, $B(5;2;1)$.</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$6x + 3y - 27 = 0$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$8x + 2y + 4z - 27 = 0$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$8x + 2y + 4z + 27 = 0$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$4x + y + 2z - 3 = 0$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="27s3frq81kEM0jPOvZ0T0OkCdF7Nvs01Pnyv68hVJkykp2R4SzRnnONcJkE4HTQma3Hu/O+JASNEyvCm8h4r+JWKKcYm4vncKbbRLNXwIunZJx78lI8g0WzGOwRMltJSCWiDBN2pax7/GX/wTTuHGTwYrHykfwdnwBRRC/qptUz436DiqpJWIgrSJd0KMFUWuMaEixCktawBNY+vtcQ1+PWke6ds/KkoDWtodN6Xw6y0xcPG7JGSoXgJjSok8ueSKXsh+lKktcHfJr+CY0eXcljxNEvnG9hva3xVwtPd2HZUExTfc3NkljHdNEjKLnMM3ZvHOemHQezMKbkiKIBX25UYOckslmoDASvs5F2qCE5vuSh+mDqfND2WhEpM09QBRMsPlG0GI9abG7muxa/IzG1LoiGT/WXVxwY+qns6AYDrz6mtha6on78qlX1UJDUYLB+o0LYXOPW/B91vUXJEnjwIAe47zwT1x4ZeLqqDygDIoVVyt9KqBLua+zHafjMWtAPo1eb4sAw//3Pq8wTnkHRJq7h1L4+NaC+EcmmDGhN7BANwNZZm3kCqNSITFC96CfWL7SPno7FLznAIZhKm0Ud9tL+CxviiGolu7Ig3NxyIOZiOJvLhgEakKSjZi/Vf687lou1dHM845rcTmu4/5ECXw3QPAilaQt4WRZ3oQlyRBkGCiq0VlklxtiaIHgI7YrU="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_4" data-id="P1_4" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">4</span>:</b> Cho hai hàm số $y = f(x)$, $y = g(x)$ liên tục trên đoạn $[a;b]$. Gọi $F(x)$ là một nguyên hàm của hàm số $f(x)$ trên đoạn $[a;b]$. Khẳng định nào sau đây <b>sai</b>?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$\displaystyle\int\limits_a^b f(x)\,\mathrm{d}x = \displaystyle\int\limits_a^c f(x)\,\mathrm{d}x + \displaystyle\int\limits_c^b f(x)\,\mathrm{d}x \quad (a &lt; c &lt; b)$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$\displaystyle\int\limits_a^b \left[f(x) - g(x)\right]\mathrm{d}x = \displaystyle\int\limits_a^b f(x)\,\mathrm{d}x - \displaystyle\int\limits_a^b g(x)\,\mathrm{d}x$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\displaystyle\int\limits_a^b f(x)\,\mathrm{d}x = F(a) - F(b)$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$\displaystyle\int\limits_a^b f(x)\,\mathrm{d}x = -\displaystyle\int\limits_b^a f(x)\,\mathrm{d}x$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="pp4CCRwnWjV6wWFdYGEtORN1WCaxtgGj3cH/6b5ZG/GvLswcvXgo4BtOY6qFqooqS04ZdWczojs5A1RAacQaWT3FDE/VROoNUiG3AnMGIYwGPZ9XMO7aWOQjeQeplErQ1e2PXS44m+/0bcQo7WksK7CFiR7HK0BRbHJa+QKxE56bMlDVIxRe9w=="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_5" data-id="P1_5" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">5</span>:</b> Cho đồ thị hàm số $y = f(x)$ xác định và liên tục trên đoạn $[a;b]$. Gọi $S$ là diện tích phần gạch sọc. Hãy chọn khẳng định đúng.</div><div class="tp"><div class="center"><div class="tp"><div class="table-responsive figure" style="text-align:center;margin:10px 0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="149.467" height="133.718" viewBox="0 0 149.467 133.718"><defs><g><g id="f1_glyph-0-0"><path d="M 5.641 -4.859 C 5.266 -4.781 5.125 -4.5 5.125 -4.281 C 5.125 -3.984 5.344 -3.891 5.516 -3.891 C 5.875 -3.891 6.125 -4.203 6.125 -4.531 C 6.125 -5.031 5.547 -5.25 5.047 -5.25 C 4.328 -5.25 3.922 -4.531 3.812 -4.312 C 3.531 -5.203 2.797 -5.25 2.578 -5.25 C 1.375 -5.25 0.719 -3.688 0.719 -3.422 C 0.719 -3.375 0.781 -3.328 0.859 -3.328 C 0.953 -3.328 0.969 -3.391 1 -3.438 C 1.406 -4.766 2.203 -5.016 2.547 -5.016 C 3.078 -5.016 3.188 -4.516 3.188 -4.234 C 3.188 -3.969 3.125 -3.688 2.969 -3.125 L 2.578 -1.484 C 2.391 -0.781 2.047 -0.125 1.422 -0.125 C 1.359 -0.125 1.062 -0.125 0.812 -0.281 C 1.234 -0.359 1.328 -0.719 1.328 -0.859 C 1.328 -1.094 1.156 -1.234 0.922 -1.234 C 0.641 -1.234 0.328 -0.984 0.328 -0.609 C 0.328 -0.109 0.891 0.125 1.406 0.125 C 1.969 0.125 2.375 -0.328 2.625 -0.828 C 2.828 -0.125 3.422 0.125 3.859 0.125 C 5.078 0.125 5.719 -1.438 5.719 -1.703 C 5.719 -1.766 5.672 -1.812 5.594 -1.812 C 5.484 -1.812 5.484 -1.75 5.438 -1.656 C 5.125 -0.609 4.422 -0.125 3.891 -0.125 C 3.484 -0.125 3.25 -0.422 3.25 -0.922 C 3.25 -1.172 3.297 -1.375 3.484 -2.156 L 3.906 -3.781 C 4.078 -4.484 4.484 -5.016 5.031 -5.016 C 5.062 -5.016 5.391 -5.016 5.641 -4.859 Z M 5.641 -4.859 " /></g><g id="f1_glyph-0-1"><path d="M 3.125 1.328 C 2.812 1.781 2.344 2.188 1.766 2.188 C 1.625 2.188 1.047 2.172 0.875 1.625 C 0.906 1.625 0.969 1.625 0.984 1.625 C 1.344 1.625 1.578 1.328 1.578 1.047 C 1.578 0.781 1.359 0.672 1.172 0.672 C 0.984 0.672 0.578 0.828 0.578 1.406 C 0.578 2.016 1.078 2.422 1.766 2.422 C 2.953 2.422 4.156 1.328 4.484 0.016 L 5.656 -4.625 C 5.672 -4.688 5.688 -4.766 5.688 -4.828 C 5.688 -5.016 5.547 -5.125 5.375 -5.125 C 5.266 -5.125 5.016 -5.078 4.922 -4.734 L 4.031 -1.219 C 3.984 -1.016 3.984 -0.984 3.875 -0.859 C 3.641 -0.531 3.25 -0.125 2.672 -0.125 C 2.016 -0.125 1.953 -0.781 1.953 -1.094 C 1.953 -1.781 2.281 -2.688 2.594 -3.547 C 2.719 -3.891 2.797 -4.062 2.797 -4.297 C 2.797 -4.797 2.438 -5.25 1.859 -5.25 C 0.766 -5.25 0.328 -3.531 0.328 -3.422 C 0.328 -3.375 0.375 -3.328 0.453 -3.328 C 0.562 -3.328 0.578 -3.375 0.625 -3.531 C 0.906 -4.531 1.359 -5.016 1.828 -5.016 C 1.922 -5.016 2.125 -5.016 2.125 -4.625 C 2.125 -4.312 2 -3.969 1.828 -3.516 C 1.234 -1.953 1.234 -1.562 1.234 -1.281 C 1.234 -0.141 2.047 0.125 2.641 0.125 C 2.984 0.125 3.422 0.016 3.828 -0.422 L 3.844 -0.422 C 3.672 0.281 3.547 0.75 3.125 1.328 Z M 3.125 1.328 " /></g><g id="f1_glyph-0-2"><path d="M 5.312 -4.781 C 5.547 -4.781 5.641 -4.781 5.641 -5.016 C 5.641 -5.125 5.547 -5.125 5.328 -5.125 L 4.375 -5.125 C 4.594 -6.359 4.766 -7.203 4.859 -7.578 C 4.922 -7.875 5.172 -8.141 5.484 -8.141 C 5.734 -8.141 5.984 -8.031 6.109 -7.922 C 5.641 -7.875 5.5 -7.531 5.5 -7.328 C 5.5 -7.094 5.672 -6.953 5.906 -6.953 C 6.141 -6.953 6.5 -7.156 6.5 -7.609 C 6.5 -8.109 6 -8.375 5.484 -8.375 C 4.969 -8.375 4.469 -8 4.234 -7.531 C 4.016 -7.125 3.891 -6.688 3.625 -5.125 L 2.828 -5.125 C 2.594 -5.125 2.469 -5.125 2.469 -4.922 C 2.469 -4.781 2.547 -4.781 2.781 -4.781 L 3.547 -4.781 C 3.328 -3.672 2.844 -0.984 2.578 0.281 C 2.375 1.328 2.188 2.188 1.594 2.188 C 1.562 2.188 1.219 2.188 1 1.969 C 1.609 1.922 1.609 1.391 1.609 1.375 C 1.609 1.141 1.422 1 1.203 1 C 0.969 1 0.609 1.203 0.609 1.656 C 0.609 2.172 1.125 2.422 1.594 2.422 C 2.812 2.422 3.312 0.25 3.438 -0.344 C 3.656 -1.266 4.234 -4.422 4.297 -4.781 Z M 5.312 -4.781 " /></g><g id="f1_glyph-0-3"><path d="M 8.641 -5.219 C 8.641 -7.172 7.359 -8.375 5.688 -8.375 C 3.141 -8.375 0.578 -5.641 0.578 -2.891 C 0.578 -1.031 1.812 0.25 3.531 0.25 C 6.031 0.25 8.641 -2.359 8.641 -5.219 Z M 3.609 -0.031 C 2.625 -0.031 1.594 -0.734 1.594 -2.594 C 1.594 -3.672 1.984 -5.453 2.969 -6.641 C 3.828 -7.688 4.828 -8.125 5.625 -8.125 C 6.672 -8.125 7.688 -7.359 7.688 -5.641 C 7.688 -4.578 7.234 -2.922 6.438 -1.797 C 5.578 -0.578 4.484 -0.031 3.609 -0.031 Z M 3.609 -0.031 " /></g><g id="f1_glyph-0-4"><path d="M 3.578 -1.422 C 3.531 -1.219 3.531 -1.188 3.359 -0.969 C 3.094 -0.625 2.578 -0.125 2.016 -0.125 C 1.531 -0.125 1.25 -0.562 1.25 -1.266 C 1.25 -1.922 1.625 -3.25 1.844 -3.75 C 2.25 -4.578 2.812 -5.016 3.281 -5.016 C 4.062 -5.016 4.219 -4.031 4.219 -3.938 C 4.219 -3.922 4.172 -3.781 4.172 -3.75 Z M 4.344 -4.469 C 4.219 -4.781 3.891 -5.25 3.281 -5.25 C 1.922 -5.25 0.469 -3.516 0.469 -1.75 C 0.469 -0.578 1.172 0.125 1.969 0.125 C 2.625 0.125 3.188 -0.391 3.531 -0.781 C 3.641 -0.078 4.203 0.125 4.562 0.125 C 4.922 0.125 5.203 -0.094 5.422 -0.531 C 5.609 -0.922 5.781 -1.656 5.781 -1.703 C 5.781 -1.766 5.734 -1.812 5.656 -1.812 C 5.547 -1.812 5.531 -1.75 5.484 -1.578 C 5.312 -0.875 5.078 -0.125 4.594 -0.125 C 4.25 -0.125 4.234 -0.422 4.234 -0.672 C 4.234 -0.938 4.266 -1.078 4.375 -1.531 C 4.453 -1.828 4.516 -2.094 4.609 -2.438 C 5.047 -4.234 5.156 -4.656 5.156 -4.734 C 5.156 -4.891 5.031 -5.031 4.844 -5.031 C 4.469 -5.031 4.375 -4.609 4.344 -4.469 Z M 4.344 -4.469 " /></g><g id="f1_glyph-0-5"><path d="M 2.75 -7.969 C 2.766 -8.016 2.781 -8.078 2.781 -8.141 C 2.781 -8.266 2.672 -8.266 2.641 -8.266 C 2.625 -8.266 2.203 -8.234 1.984 -8.203 C 1.781 -8.188 1.609 -8.172 1.391 -8.156 C 1.109 -8.125 1.031 -8.125 1.031 -7.906 C 1.031 -7.781 1.141 -7.781 1.266 -7.781 C 1.875 -7.781 1.875 -7.672 1.875 -7.562 C 1.875 -7.484 1.781 -7.125 1.719 -6.922 L 1.438 -5.781 C 1.328 -5.297 0.641 -2.594 0.594 -2.375 C 0.531 -2.078 0.531 -1.875 0.531 -1.719 C 0.531 -0.516 1.219 0.125 1.984 0.125 C 3.375 0.125 4.797 -1.656 4.797 -3.375 C 4.797 -4.484 4.172 -5.25 3.281 -5.25 C 2.672 -5.25 2.109 -4.734 1.875 -4.5 Z M 2 -0.125 C 1.625 -0.125 1.203 -0.406 1.203 -1.328 C 1.203 -1.719 1.234 -1.953 1.453 -2.781 C 1.484 -2.938 1.672 -3.703 1.719 -3.859 C 1.75 -3.953 2.453 -5.016 3.266 -5.016 C 3.781 -5.016 4.031 -4.484 4.031 -3.875 C 4.031 -3.297 3.688 -1.953 3.391 -1.328 C 3.094 -0.688 2.547 -0.125 2 -0.125 Z M 2 -0.125 " /></g><g id="f1_glyph-1-0"><path d="M 8.031 -3.859 C 8.203 -3.859 8.422 -3.859 8.422 -4.078 C 8.422 -4.297 8.219 -4.297 8.031 -4.297 L 1.031 -4.297 C 0.859 -4.297 0.641 -4.297 0.641 -4.078 C 0.641 -3.859 0.844 -3.859 1.031 -3.859 Z M 8.031 -1.641 C 8.203 -1.641 8.422 -1.641 8.422 -1.859 C 8.422 -2.078 8.219 -2.078 8.031 -2.078 L 1.031 -2.078 C 0.859 -2.078 0.641 -2.078 0.641 -1.875 C 0.641 -1.641 0.844 -1.641 1.031 -1.641 Z M 8.031 -1.641 " /></g><g id="f1_glyph-1-1"><path d="M 3.875 2.891 C 3.875 2.859 3.875 2.828 3.672 2.625 C 2.469 1.422 1.812 -0.531 1.812 -2.969 C 1.812 -5.281 2.375 -7.266 3.75 -8.672 C 3.875 -8.781 3.875 -8.797 3.875 -8.828 C 3.875 -8.906 3.812 -8.922 3.766 -8.922 C 3.609 -8.922 2.625 -8.078 2.047 -6.906 C 1.438 -5.703 1.172 -4.422 1.172 -2.969 C 1.172 -1.906 1.328 -0.484 1.953 0.781 C 2.656 2.219 3.625 2.984 3.766 2.984 C 3.812 2.984 3.875 2.969 3.875 2.891 Z M 3.875 2.891 " /></g><g id="f1_glyph-1-2"><path d="M 3.359 -2.969 C 3.359 -3.875 3.234 -5.344 2.578 -6.734 C 1.875 -8.156 0.891 -8.922 0.766 -8.922 C 0.719 -8.922 0.656 -8.906 0.656 -8.828 C 0.656 -8.797 0.656 -8.781 0.859 -8.578 C 2.047 -7.375 2.719 -5.406 2.719 -2.969 C 2.719 -0.672 2.156 1.328 0.781 2.719 C 0.656 2.828 0.656 2.859 0.656 2.891 C 0.656 2.969 0.719 2.984 0.766 2.984 C 0.922 2.984 1.891 2.125 2.469 0.969 C 3.078 -0.25 3.359 -1.531 3.359 -2.969 Z M 3.359 -2.969 " /></g></g></defs><path fill-rule="nonzero" fill="rgb(85.00061%, 95.175171%, 99.058533%)" fill-opacity="1" d="M 54.02 109.828 L 54.02 78.051 C 54.02 78.051 55.066 77.574 55.469 77.383 C 55.867 77.191 56.512 76.879 56.914 76.68 C 57.316 76.48 57.961 76.152 58.363 75.945 C 58.766 75.738 59.41 75.395 59.812 75.176 C 60.215 74.957 60.859 74.602 61.258 74.375 C 61.66 74.148 62.305 73.777 62.707 73.539 C 63.109 73.305 63.754 72.918 64.156 72.672 C 64.559 72.426 65.203 72.023 65.605 71.77 C 66.004 71.512 66.648 71.098 67.051 70.832 C 67.453 70.57 68.098 70.137 68.5 69.863 C 68.902 69.59 69.547 69.145 69.949 68.859 C 70.352 68.578 70.996 68.117 71.398 67.824 C 71.797 67.535 72.441 67.059 72.844 66.758 C 73.246 66.453 73.891 65.965 74.293 65.652 C 74.695 65.344 75.34 64.836 75.742 64.516 C 76.145 64.199 76.789 63.676 77.188 63.348 C 77.59 63.02 78.234 62.484 78.637 62.145 C 79.039 61.805 79.684 61.258 80.086 60.91 C 80.488 60.562 81.133 59.996 81.535 59.641 C 81.934 59.281 82.578 58.703 82.98 58.336 C 83.383 57.969 84.027 57.375 84.43 57 C 84.832 56.625 85.477 56.012 85.879 55.629 C 86.281 55.242 86.926 54.621 87.324 54.227 C 87.727 53.832 88.371 53.191 88.773 52.789 C 89.176 52.387 89.82 51.73 90.223 51.32 C 90.625 50.906 91.27 50.238 91.672 49.816 C 92.074 49.395 92.719 48.707 93.117 48.277 C 93.52 47.848 94.164 47.148 94.566 46.707 C 94.969 46.266 95.613 45.555 96.016 45.105 C 96.418 44.652 97.062 43.926 97.465 43.465 C 97.863 43.008 98.508 42.266 98.91 41.797 C 99.312 41.328 99.957 40.57 100.359 40.09 C 100.762 39.613 101.406 38.84 101.809 38.355 C 102.211 37.867 102.855 37.078 103.254 36.582 C 103.656 36.086 104.301 35.285 104.703 34.777 C 105.105 34.273 105.75 33.457 106.152 32.941 C 106.555 32.426 107.199 31.594 107.602 31.07 C 108.004 30.547 108.645 29.699 109.047 29.164 C 109.449 28.633 110.496 27.227 110.496 27.227 L 110.512 109.828 Z M 54.02 109.828 " /><path fill="none" stroke-width="0.39851" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M -22.678 -0.001 L 111.392 -0.001 " transform="matrix(0.996447, 0, 0, -0.996447, 25.773093, 109.826777)" /><path fill-rule="nonzero" fill="rgb(0%, 0%, 0%)" fill-opacity="1" d="M 138.758 109.828 L 135.578 108.238 L 136.77 109.828 L 135.578 111.414 " /><g fill="rgb(0%, 0%, 0%)" fill-opacity="1"><use xlink:href="#f1_glyph-0-0" x="135.442" y="119.041" /></g><path fill="none" stroke-width="0.39851" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0 -20.41 L 0 97.501 " transform="matrix(0.996447, 0, 0, -0.996447, 25.773093, 109.826777)" /><path fill-rule="nonzero" fill="rgb(0%, 0%, 0%)" fill-opacity="1" d="M 25.773 10.684 L 24.184 13.863 L 25.773 12.672 L 27.363 13.863 " /><g fill="rgb(0%, 0%, 0%)" fill-opacity="1"><use xlink:href="#f1_glyph-0-1" x="15.573" y="12.091" /></g><path fill="none" stroke-width="0.59778" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 28.347 31.889 C 28.347 31.889 29.398 32.368 29.802 32.56 C 30.201 32.752 30.848 33.065 31.252 33.265 C 31.656 33.465 32.303 33.795 32.706 34.002 C 33.11 34.21 33.757 34.555 34.161 34.775 C 34.565 34.994 35.211 35.351 35.611 35.578 C 36.015 35.806 36.662 36.178 37.066 36.417 C 37.469 36.652 38.116 37.04 38.52 37.287 C 38.924 37.534 39.571 37.938 39.974 38.193 C 40.374 38.452 41.021 38.867 41.425 39.134 C 41.829 39.396 42.475 39.832 42.879 40.106 C 43.283 40.38 43.93 40.827 44.334 41.113 C 44.737 41.396 45.384 41.858 45.788 42.152 C 46.188 42.442 46.835 42.921 47.239 43.223 C 47.642 43.528 48.289 44.018 48.693 44.332 C 49.097 44.642 49.744 45.151 50.147 45.473 C 50.551 45.79 51.198 46.316 51.598 46.645 C 52.002 46.974 52.648 47.511 53.052 47.852 C 53.456 48.193 54.103 48.742 54.507 49.091 C 54.91 49.44 55.557 50.008 55.961 50.365 C 56.361 50.726 57.008 51.306 57.411 51.674 C 57.815 52.043 58.462 52.639 58.866 53.015 C 59.27 53.391 59.916 54.007 60.32 54.391 C 60.724 54.779 61.371 55.403 61.771 55.798 C 62.174 56.194 62.821 56.837 63.225 57.241 C 63.629 57.645 64.276 58.303 64.679 58.715 C 65.083 59.131 65.73 59.801 66.134 60.224 C 66.538 60.648 67.184 61.338 67.584 61.769 C 67.988 62.2 68.635 62.902 69.039 63.345 C 69.442 63.788 70.089 64.501 70.493 64.952 C 70.897 65.407 71.544 66.136 71.947 66.599 C 72.347 67.057 72.994 67.802 73.398 68.272 C 73.802 68.743 74.448 69.503 74.852 69.986 C 75.256 70.464 75.903 71.24 76.307 71.726 C 76.71 72.216 77.357 73.008 77.757 73.506 C 78.161 74.004 78.808 74.807 79.211 75.317 C 79.615 75.823 80.262 76.642 80.666 77.16 C 81.07 77.677 81.716 78.512 82.12 79.037 C 82.524 79.563 83.167 80.413 83.571 80.95 C 83.975 81.484 85.025 82.895 85.025 82.895 " transform="matrix(0.996447, 0, 0, -0.996447, 25.773093, 109.826777)" /><path fill="none" stroke-width="0.39851" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 28.347 -0.001 L 28.347 31.889 M 85.041 -0.001 L 85.041 82.914 " transform="matrix(0.996447, 0, 0, -0.996447, 25.773093, 109.826777)" /><g fill="rgb(0%, 0%, 0%)" fill-opacity="1"><use xlink:href="#f1_glyph-0-1" x="57.176" y="44.168" /></g><g fill="rgb(0%, 0%, 0%)" fill-opacity="1"><use xlink:href="#f1_glyph-1-0" x="66.604" y="44.168" /></g><g fill="rgb(0%, 0%, 0%)" fill-opacity="1"><use xlink:href="#f1_glyph-0-2" x="78.976" y="44.168" /></g><g fill="rgb(0%, 0%, 0%)" fill-opacity="1"><use xlink:href="#f1_glyph-1-1" x="86" y="44.168" /></g><g fill="rgb(0%, 0%, 0%)" fill-opacity="1"><use xlink:href="#f1_glyph-0-0" x="90.536" y="44.168" /></g><g fill="rgb(0%, 0%, 0%)" fill-opacity="1"><use xlink:href="#f1_glyph-1-2" x="97.165" y="44.168" /></g><g fill="rgb(0%, 0%, 0%)" fill-opacity="1"><use xlink:href="#f1_glyph-0-3" x="13.152" y="121.35" /></g><path fill-rule="nonzero" fill="rgb(0%, 0%, 0%)" fill-opacity="1" d="M 55.012 109.828 C 55.012 109.277 54.566 108.836 54.02 108.836 C 53.469 108.836 53.027 109.277 53.027 109.828 C 53.027 110.375 53.469 110.82 54.02 110.82 C 54.566 110.82 55.012 110.375 55.012 109.828 Z M 111.504 109.828 C 111.504 109.277 111.059 108.836 110.512 108.836 C 109.961 108.836 109.516 109.277 109.516 109.828 C 109.516 110.375 109.961 110.82 110.512 110.82 C 111.059 110.82 111.504 110.375 111.504 109.828 Z M 111.504 109.828 " /><g fill="rgb(0%, 0%, 0%)" fill-opacity="1"><use xlink:href="#f1_glyph-0-4" x="50.957" y="119.041" /></g><g fill="rgb(0%, 0%, 0%)" fill-opacity="1"><use xlink:href="#f1_glyph-0-5" x="108.031" y="122.185" /></g></svg></div></div></div></div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$S = -\displaystyle\int\limits_a^b f(x)\,\mathrm{d}x$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$S = \displaystyle\int\limits_a^b f(x)\,\mathrm{d}x$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$S = \displaystyle\int\limits_b^a f(x)\,\mathrm{d}x$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$S = \displaystyle\int\limits_b^a |f(x)|\,\mathrm{d}x$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="Y32fQE8ER0+o1uiOYvXstk7EXxjiGvgxbmByOI4fsUjvq05Es0EGhhbs3UMMKrmnzobjgHbFyy3y3veQi3xVwQiqDqixNrxUchKi/2OUWMPriMjDF57+imlco4LL7WWyWRosSXTzeBbVxyFYCCPHrs1067NtGW3Cdt/83GyREaGLDLCCPQQJSBV8aJK06rnEWN5vUQiwLC+4kiou/KgoxOUVPbqZaAz/"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_6" data-id="P1_6" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">6</span>:</b> Gọi $S$ là diện tích hình phẳng giới hạn bởi các đường $y = x^2 + 5$, $y = 6x$, $x = 0$, $x = 1$. Tính $S$.</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$\dfrac{4}{3}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$\dfrac{7}{3}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\dfrac{8}{3}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$\dfrac{5}{3}$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="p+L7W+m3FL/3vC6dfeP8lm50AmAB5W3ISPUBNct8Q7RX+R1ID7DroZzlvW1H4dUdcp+Xm2h6MKFON5yDZpwgBuGkVPQFEo7/EcWG79WGDFznxRnAmCDNkRHxqLg6vS3LJ2MmtJliV8v8KAg9vNUlJWrUrr6CUYW9CrzcuFvyzCur1UvqmkgInqH+bIsrkyIM9eDYDCyN5vcYg+Yw+1wFLVm1QnMQ//1W8NmB1t5PaH20hvoZHB+ciHAtNAe2oFMEPsTEUGXUvp8XMasyTDnJPwbuuYIf30av+dKcEhanqMNVfFHtVjcuy6Hq3hRdOENVw3/7B1ZgB5kzkaG87GyHY4lno20YPeCxBNkAHm90QPClw5upC/uK8u0c/RBC9WB39HpKhKPTvaswcbzYvHQvpQEqs836LTJ7iFlaZ5muSlMzVvUWI5Wxa9T8OV8Edu7JtyqZ"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_7" data-id="P1_7" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">7</span>:</b> Trong không gian $Oxyz$, cho đường thẳng $d\colon \dfrac{x - 3}{4} = \dfrac{y + 1}{-2} = \dfrac{z + 2}{3}$. Vectơ nào dưới đây là một vectơ chỉ phương của $d$?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$\overrightarrow{u}_3 = (3;-1;-2)$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$\overrightarrow{u}_4 = (4;2;3)$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\overrightarrow{u}_2 = (4;-2;3)$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$\overrightarrow{u}_1 = (3;1;2)$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="WkE2KVqTy52EOzZtOkZIhsvy/JQtfOIVsnPnPTKOjLx8ZxP02RKkvFmho4NJTCh7NE2ZqFqZNTR6ZP2t60Oh0JDobJZXzlIDdq76KK1Yqj4cIFqb2S0eybI7RmpJ23k+O+xgJhwRMfcEs3VFCXXFeFzvHZ2gzrAYjsaN1OdxdgMGF39u+RvRXBdWVRrhRbBLjGuiICiCLp3zwXeLK9PFag=="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_8" data-id="P1_8" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">8</span>:</b> Cho hàm số $y = f(x)$ liên tục trên đoạn $[a;b]$. Gọi $D$ là hình phẳng giới hạn bởi đồ thị của hàm số $y = f(x)$, trục hoành và hai đường thẳng $x = a$, $x = b$ ($a &lt; b$). Thể tích của khối tròn xoay tạo thành khi quay $D$ quanh trục hoành được tính theo công thức nào?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$V = \pi \displaystyle\int\limits_a^b f^2(x)\,\mathrm{d}x$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$V = \displaystyle\int\limits_a^b f^2(x)\,\mathrm{d}x$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$V = \pi^2 \displaystyle\int\limits_a^b f(x)\,\mathrm{d}x$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$V = 2\pi \displaystyle\int\limits_a^b f^2(x)\,\mathrm{d}x$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="3JdHV0iXJnszW3wArNKOaLk1ZElw6Je8VuUOzLFlxOfsSoXWx4ETPzTKqOLWdRn2TiumNa24F8rvEdF6ik/afConpCEKDVzwJX42g+NYYiGjDdf4Eh2kr7PXcGdaoXyRedOzSUQd96ZQDdqMwggnjMQC13hfdrcBMPctnFMCcTA4WHOKi2ZzPqaHhRW+3Zk70cWDr2LpX9BLNAOsGKAACkdr2vA="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_9" data-id="P1_9" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">9</span>:</b> Khi cắt một vật thể bởi mặt phẳng vuông góc với trục $Ox$ tại điểm có hoành độ $x$ $(-2 \leq x \leq 2)$, mặt cắt là hình vuông có độ dài cạnh là $\sqrt{4 - x^2}$. Thể tích của vật thể đã cho bằng bao nhiêu?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$\dfrac{2\pi}{3}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$\dfrac{32}{3}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\dfrac{32}{3} \pi$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$\dfrac{2}{3}$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="3Da7xgAVzFrFNNipB2gDTjWvvbTJfPGQmsSOo9slAsSgpkCE5ywFvpnQrU0aBxdcynhZi+GRRdJYgvf9qyjJjqcT5FIluf9m0cWkRl0ni8jiVfdILGUcnxC7+xqpbrwyN+zPGXwKZffuJbf3ZJi0zzLHRM3yxRvMv5K0BzTKCtjDpp8oF1vTPGdGd4mIDg0T7WClDHpw/wy+VdlpCpvSNoV2E4saro7zzf8QYeE3aUrRE9B8oUVQoVaRALV5Jf0q1ZLa0ag02BgRTe0P+MzZeNP7+FIuTp4CdX7RM4OPbPqTI2PHeKBHcI8NeDt9cdlQQXJ59tdFsitWI86lxUvJ8F7zLUwUNZ1C9on0UgRWSo8eUqaB+nhE8I5z2JxAi29f/uPOnovW/9SGyz8eig6AEfms6Fr22zvV1DxIZdIPScK8sUvozTrgTkqGj/jQNUjj/uPQlJvUUtoEDxmv3ld1IZ2tdislO64="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_10" data-id="P1_10" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">10</span>:</b> Cho hình phẳng $D$ giới hạn bởi đồ thị hàm số $y = x + 5$, trục hoành và hai đường thẳng $x = 0$, $x = 2$. Thể tích khối tròn xoay tạo thành khi quay $D$ quanh trục $Ox$ là bao nhiêu?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$\dfrac{218\pi}{3}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$\dfrac{218}{3}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$218\pi$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$\dfrac{2\pi}{6}$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="LH+RpQ2bsTItMFRWxrk0+xFO5BYhk8sMDqb6m7Ft0GKVELe12PXAOArRmOt7SpRFjdrPwanIGTqtmFS04UxqvRIV0aTZCe+V47Np02M5FAIMuHoWTDMg8hTV7nS5I5qG0QDtNtaMMdhWAMrGwJkkrESaf2kKNjrfEsgBiQCaLoM3vnhvs4hQUYez3OodHKIODsD11bb62f4G0vKhu/lMI8XFCF2FiMY2O2retVNZGmkswx/aqMdaACxvGWR4j+jxDd1k3UzJNTCrGhFp2ZI2GwJmm9oXS6NVyepm3reNMr38n4uwz9cBSBjlT5L9E0gqKgMnnOmjoN+kWTvVPYZ3RsRexHkT8FI/52PjxzePhObOfBogbX6eMLAXzBgdRMz3n90="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_11" data-id="P1_11" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">11</span>:</b> Trong không gian $Oxyz$, cho hai mặt phẳng $(P)\colon 2x - 3y + 4z + 20 = 0$ và $(Q)\colon 4x - 13y - 6z + 40 = 0$. Mệnh đề nào sau đây đúng?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$(P) \parallel (Q)$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$(P) \equiv (Q)$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$(P)$ cắt $(Q)$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$(P) \perp (Q)$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="tQonJzlVHP6aIhtY/kKA74vUkysIn4x0cHWKntqHFFrPGCPpnGeAkSatgp9AnWeShP1x7nrB3ee+GBZy4/V2EteuFdkPOgAVt1+h9vpYs2ImOel4ccp32as8bT3RUEv9pNQ5toOwPtKZAdAdygLLiWoC439vUjyR1Io9mKvM742jXNnuzDnMujTLB3KjZovznZiIsXyXNOS1ADBg9U+2fcTa2f8ettaE+/KvdUCx9eviRVkNx3HF9D3FW768Mo61DvJlq6LXuqynvTVlWhffbk2s7/a//Bc9/ecXG/1qL4qDBlRMitZk78E09VK1NQ1UHuCwZ8usLxCIDGeRdSuOtlS90DzAlJJeKBRV09NeYGuKJqZqZPl6OLJBPyJI+ys9LmcI7Yu2BOBpXOWzuBGBci4qCAMol/+ZLf3u/plq4j0RMHvt+stPNY5uXpQRnNbFCUEI4reAKpVjeoU35JTiEd0tsnJSDwtrOoEkX8amHjTtZYSQ3cxSW06uVpjeoxO++Co4l1z8IYEUr0+olTPtLX46hFHulHfRa7d0JvhAw2tSkLclRnDRZl6KePILnf+IC/OPVcu0BFOV+9QheHixrAu/A3ICZuoUVflLYqbfD1tK"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_12" data-id="P1_12" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">12</span>:</b> Trong không gian $Oxyz$, cho hai đường thẳng $d_1\colon \dfrac{x}{-3} = \dfrac{y + 1}{1} = \dfrac{z - 3}{1}$ và $d_2\colon \left\{\begin{aligned}&amp;x = 1 + 3t \\ &amp;y = -2 - t \\ &amp;z = 3 - t.\end{aligned}\right.$ Khẳng định nào sau đây đúng?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$d_1 \parallel d_2$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$d_1$ và $d_2$ chéo nhau</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$d_1 \equiv d_2$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$d_1$ và $d_2$ cắt nhau</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="TYpK1axqPOAFC7nDPH1ZihtcU/vj+cIF6Q+c+CDr2AdzZjTKqGhnM3ABDGxTXDMf9nZJHZRbLJt+8duT7cYbrwl3nJB+ow3N3QOTj/4+5TgfA2UCi8eTgrepBsi9dAQCvKnPx+77tQr68pQHII/W6BxqS3MoKiDJ2c1RgiF08bRIL4hK5kUTkuk0g480T7RpbBfOcfHlN0AyUVHE+AYURdFgxcZ3vBCvipaIG3DgHxuZYNYd0Jr99uA0Vid7olv8BHXTLCoO49v/zNfdZ9K44OGz31uZoFAggbrY9b2I+/g1zmgBfP6xRJrk2/eMkhNxCSk16IO39lNXgNQ+OiQBPuZZ7GAoFP+Oi3LzvhIVGSJ7GhnE1qY+sAD9Rsm9TPttCensRG1+p22r+6QqJqy2/diGDdbyNryQLsNFwQBS+33B8GA1S8xCN32EisDdizgurLZzIQO1rRvIqVtpaxUD+fNy6Mv6ABvZgKUUIPqZ062FRtQnajx/sNXT7ZnXA22xRz1ynCWu9rVPPoGE0qqY"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div></div></section>
+<section class="part" data-part="2" data-off="0" data-cont="0"><h3 class="parttitle">PHẦN 2. Câu trắc nghiệm đúng sai</h3><div class="qlist"><div class="question" id="q_P2_1" data-id="P2_1" data-kind="tf" data-part="2"><div class="qtext"><div class="tp"><b>Câu <span class="qno">1</span>:</b> Cho hàm số $f(x) = x^2 - 3x + 5$. Gọi $F(x)$ là một nguyên hàm của $f(x)$ và $F(1) = 5$.</div></div><div class="opts"><div class="tfrow" data-k="a" data-ans="Sai"><div class="tfc"><b>a.</b> $F(4) = 37$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="b" data-ans="Đúng"><div class="tfc"><b>b.</b> $\displaystyle\int\limits_2^5 \left(x^2 - 3x + 5\right)\mathrm{d}x = \dfrac{45}{2}$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="c" data-ans="Sai"><div class="tfc"><b>c.</b> Diện tích hình phẳng giới hạn bởi đồ thị hai hàm số $f(x) = x^2 - 3x + 5$, $g(x) = x + 2$ và hai đường thẳng $x = 1$, $x = 3$ bằng $4$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="d" data-ans="Đúng"><div class="tfc"><b>d.</b> Thể tích khối tròn xoay tạo thành khi quay hình phẳng giới hạn bởi đồ thị hai hàm số $f(x) = x^2 - 3x + 5$, $g(x) = x + 2$ và hai đường thẳng $x = 1$, $x = 3$ quanh trục $Ox$ bằng $\dfrac{48}{5} \pi$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="GzGbGu55qYclIo/0ukJBtsCQiCJD4yQJitV3WK0W3PliFJoGfxOdox+PGEQM0HKixY74MmNsMOZUarN0YtfY6kDmnVDbddCwlK+ooi1Xo4k3e17pI9Go/XKA8deCx6DpNZgSmDtjK9fNPbMWGhRRSQiQyGx8kkZ/C7ahDXkvqzv9Mivnx9urCeXEUnJ6aXgVB/HS7LL/A9uFrpognIB8kgI3YabFY+izgHL96Bdp+fYqUtkX2xMgZr8SaqnjgrBCFuhYDXn6xsPR/s6D+cTgeEl+wXdpbS+yOcn+MeMKTcGIdaCu1aqUHKLpfmPdGteFph7BQ9DhCTaiHNbhkAtIzhaENcW6hM8RovWA+FR61I47bwdSgQiI4UVBKSx4VPb8BDYPlUynGPvaNsG4lOBM5a5u7DXC/gnuMg1f6hHek1Bk7SngfD/8hF1iq6f3xoM/aYsfo6qHMUZfcdh65hZQ1WzMt+siKELLthl3xUvAWC5TrtqK4mVdDkMp3ka6HS6Bds7ajC8VCF++DixNm8D3x0bprvcaThsYL7Cpo1V7qybxSjZHzBLOog0hg/o2kuECciz7XCOC2j3qYz/+qAt7sdQ5Cyy/J2Y67Nr08SVapA5Sxy8h6ZMUDzxuN1yz3ubxq3BUXr34dCNtdRBw79mbpAwUHK19F7dAFsyupHW6RMO+60O50CDC2kNw9gBlZHHIjOuz6WE++Hq2Fox2sjmvjhPphqpcx0QY6L9wANWb/us99tOrv1WNbWQ8S2yf2pz3cvMLBQealyjLmF160oc8ulgtGCLCvAVuoiu63/SNPGj6lJzMZKdrPBO8TjAxwHAt/qx6PIrjxrj3QVHDjN2E0N1YLSPs/EPhZ+g/nhVNB5hgtztjK1EoIUhJ0mBjRVNClYMmdhPJg8L0WNceyRnWxwaGWgJLNcUF31puiYClR4zfLz8u+vA3OKcJbUVbKqmtvO1KaFK7z0qp1kN9ouYMffpT6qS7UHKfkFqtsRZ4FfDnsMFWFFqUUuqtxtBDdIihbr6e99snoHQxBSjip/TpcfKwF6y7Ufhk6b0lL6hT/kdiexnTxOBnWwDpKP5Ay+OovLv+qd0dGTsH70wMApMktoYRg60rfoSiGZGSHnFPfmcxwvo9olOIzz2hgd2XropsK7K+1t43aHuKAizpSWTpLueXNw4+UE6r7GAsEeRyaHZwqo4n1bNLiPXDzUqEPzVnNrCLS2xpjqmUXpFriDUTxeJqWp6FECYyDGCrF4SA3QUZ8jGUaYjiFn/9RfkOj4c7uhTsB79dS/VBgoLnxB9+zFSIQk2HJopvG0tA7F/TXX9IyzAh+UeAOIZieYVzbD6f5evOVvT6/q+6xql/sCF06ixnPK4J5qLYxuVj6s4nCPIY9Is0NrRZfNfTt1lv1PNYvkhVvxRaMnyJ3fNZ8ktuB9f1Uj/78cF470Xn12Ahz9BPrjYymy4r63zCQfhC7KjPjzOpbR0eXbSwrQvlZ2IGxNbrvWEanoeoCp1L4wlUdRzuXwQ6ejv2Hqp+mOrduwb3drfaqlGUZ4tePAdjiLuI16WtIvMJZKzPt6W8c8HOHbeMAEHG4VPJEHjeZFDRt2P/8roBcoPafW7HABkV9VAhae41pfm8GoqEwhjcSi0NRbROShWzL59WTuoARwRUURnKwSBt2kZ7BFRNePN1qnZgrli6DIpMZOs7AHRfJqaYxw=="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P2_2" data-id="P2_2" data-kind="tf" data-part="2"><div class="qtext"><div class="tp"><b>Câu <span class="qno">2</span>:</b> Trong không gian với hệ tọa độ $Oxyz$, cho hai điểm $A(-3;1;2)$, $B(1;5;-2)$ và mặt phẳng $(P)$ có phương trình tổng quát là $2x - 4y + 4z + 3 = 0$.</div></div><div class="opts"><div class="tfrow" data-k="a" data-ans="Đúng"><div class="tfc"><b>a.</b> Khoảng cách từ điểm $A$ đến mặt phẳng $(P)$ bằng $\dfrac{1}{6}$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="b" data-ans="Đúng"><div class="tfc"><b>b.</b> Gọi đường thẳng $d$ đi qua $A$ và vuông góc với $(P)$. Phương trình tham số của đường thẳng $d$ là $\left\{\begin{aligned}&amp;x = -3 + t \\ &amp;y = 1 - 2t \\ &amp;z = 2 + 2t\end{aligned}\right.\ (t \in \mathbb{R})$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="c" data-ans="Sai"><div class="tfc"><b>c.</b> Gọi $(\alpha)$ là mặt phẳng đi qua hai điểm $A$, $B$ đồng thời vuông góc với mặt phẳng $(P)$. Mặt phẳng $(\alpha)$ có phương trình tổng quát là $5x - 4y + z + 17 = 0$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="d" data-ans="Đúng"><div class="tfc"><b>d.</b> Cho điểm $M\left(-\dfrac{3}{2};0;0\right)$ thuộc mặt phẳng $(P)$. Gọi đường thẳng $\Delta$ là hình chiếu của đường thẳng $BM$ lên $(P)$. Đường thẳng $\Delta$ có một vectơ chỉ phương là $\overrightarrow{u}_\Delta = (68;44;10)$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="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"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div></div></section>
+<section class="part" data-part="3" data-off="0" data-cont="0"><h3 class="parttitle">PHẦN 3. Câu trắc nghiệm trả lời ngắn</h3><div class="qlist"><div class="question" id="q_P3_1" data-id="P3_1" data-kind="short" data-part="3"><div class="qtext"><div class="tp"><b>Câu <span class="qno">1</span>:</b> Tính diện tích hình phẳng giới hạn bởi đồ thị hàm số $f(x) = 3^x$, trục $Ox$ và hai đường thẳng $x = 0$, $x = 1$ (<i>làm tròn kết quả đến hàng phần mười</i>).</div></div><div class="opts"><div class="shortrow"><input type="text" class="sans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập đáp án…"><button type="button" class="chk">Kiểm tra</button></div><div class="true-ans" hidden></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="56/Dr39fJPIHGHAo81Nw2oRBoscdPTGBFN+WS4cpo0OQZXOwIEpaFPp4Xo75/+fApZTjqH5wjfUuRfmlaoOkIFdfuCZp1DbVIvm1K3AdSVITHHvp4uPBgCgBSwelzAulyCtMdSxGN5Hv4bv7T26oK21TSGHqy2KYD+A4d7bCsYdgC7XjGKnEQG6cQtils3aAF/ASZHWH2c9Z1rePpN07ej13Epyppy7LkgM+kTFwiumqlw084cZG1Q98KaTkCXoELFELBdfk3TnyB7PixRMXZWhSOISlS3ylbHRjdStw3l9FwB9VCYFQWhKVfbo32GWPK/WrYfsh6THZ+5eMFbZOIPw="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P3_2" data-id="P3_2" data-kind="short" data-part="3"><div class="qtext"><div class="tp"><b>Câu <span class="qno">2</span>:</b> Một phần sân trường được định vị bởi các điểm $A$, $B$, $C$, $D$, như hình vẽ bên. Bước đầu chúng được lấy “thăng bằng” để có cùng độ cao, biết $ABCD$ là hình thang vuông ở $A$ và $B$ với độ dài $AB = 25$ m, $AD = 15$ m, $BC = 18$ m.</div><div class="tp"><div class="center"><div class="tp"><div class="table-responsive figure" style="text-align:center;margin:10px 0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="136.937" height="119.528" viewBox="0 0 136.937 119.528"><defs><g><g id="f2_glyph-0-0"><path d="M 5.234 -2 L 4.984 -2 C 4.938 -1.797 4.844 -1.141 4.734 -0.953 C 4.641 -0.844 3.969 -0.844 3.609 -0.844 L 1.406 -0.844 C 1.719 -1.125 2.453 -1.875 2.766 -2.172 C 4.578 -3.828 5.234 -4.453 5.234 -5.625 C 5.234 -7 4.156 -7.922 2.781 -7.922 C 1.391 -7.922 0.578 -6.734 0.578 -5.719 C 0.578 -5.109 1.109 -5.109 1.141 -5.109 C 1.391 -5.109 1.703 -5.281 1.703 -5.672 C 1.703 -6 1.469 -6.234 1.141 -6.234 C 1.031 -6.234 1.016 -6.234 0.969 -6.219 C 1.203 -7.031 1.844 -7.578 2.625 -7.578 C 3.625 -7.578 4.25 -6.734 4.25 -5.625 C 4.25 -4.625 3.672 -3.734 2.984 -2.969 L 0.578 -0.281 L 0.578 0 L 4.922 0 Z M 5.234 -2 " /></g><g id="f2_glyph-0-1"><path d="M 1.531 -6.828 C 2.031 -6.656 2.453 -6.641 2.578 -6.641 C 3.922 -6.641 4.781 -7.625 4.781 -7.797 C 4.781 -7.844 4.766 -7.906 4.688 -7.906 C 4.672 -7.906 4.641 -7.906 4.531 -7.859 C 3.875 -7.578 3.297 -7.531 2.984 -7.531 C 2.203 -7.531 1.641 -7.781 1.422 -7.875 C 1.328 -7.906 1.312 -7.906 1.297 -7.906 C 1.203 -7.906 1.203 -7.828 1.203 -7.641 L 1.203 -4.109 C 1.203 -3.891 1.203 -3.828 1.344 -3.828 C 1.406 -3.828 1.422 -3.828 1.531 -3.984 C 1.875 -4.469 2.422 -4.75 3.031 -4.75 C 3.656 -4.75 3.969 -4.172 4.062 -3.969 C 4.266 -3.5 4.281 -2.922 4.281 -2.469 C 4.281 -2.016 4.281 -1.328 3.938 -0.797 C 3.672 -0.375 3.219 -0.078 2.688 -0.078 C 1.906 -0.078 1.125 -0.609 0.922 -1.469 C 0.969 -1.453 1.047 -1.438 1.109 -1.438 C 1.312 -1.438 1.625 -1.562 1.625 -1.969 C 1.625 -2.297 1.406 -2.484 1.109 -2.484 C 0.891 -2.484 0.578 -2.375 0.578 -1.922 C 0.578 -0.906 1.391 0.25 2.719 0.25 C 4.062 0.25 5.234 -0.875 5.234 -2.391 C 5.234 -3.812 4.281 -4.984 3.031 -4.984 C 2.359 -4.984 1.828 -4.688 1.531 -4.359 Z M 1.531 -6.828 " /></g><g id="f2_glyph-0-2"><path d="M 3.422 -7.625 C 3.422 -7.906 3.422 -7.922 3.188 -7.922 C 2.906 -7.594 2.312 -7.156 1.078 -7.156 L 1.078 -6.812 C 1.359 -6.812 1.953 -6.812 2.609 -7.125 L 2.609 -0.922 C 2.609 -0.484 2.578 -0.344 1.531 -0.344 L 1.156 -0.344 L 1.156 0 C 1.469 -0.031 2.625 -0.031 3.031 -0.031 C 3.422 -0.031 4.562 -0.031 4.875 0 L 4.875 -0.344 L 4.516 -0.344 C 3.469 -0.344 3.422 -0.484 3.422 -0.922 Z M 3.422 -7.625 " /></g><g id="f2_glyph-0-3"><path d="M 3.547 -4.297 C 4.141 -4.625 5.016 -5.172 5.016 -6.172 C 5.016 -7.203 4.016 -7.922 2.922 -7.922 C 1.734 -7.922 0.812 -7.047 0.812 -5.969 C 0.812 -5.562 0.922 -5.156 1.266 -4.75 C 1.391 -4.594 1.406 -4.578 2.234 -4 C 1.078 -3.469 0.484 -2.672 0.484 -1.797 C 0.484 -0.531 1.688 0.25 2.906 0.25 C 4.234 0.25 5.328 -0.719 5.328 -1.969 C 5.328 -3.188 4.484 -3.734 3.547 -4.297 Z M 1.922 -5.375 C 1.781 -5.484 1.297 -5.781 1.297 -6.375 C 1.297 -7.141 2.109 -7.625 2.906 -7.625 C 3.766 -7.625 4.531 -7.016 4.531 -6.156 C 4.531 -5.422 4 -4.844 3.312 -4.469 Z M 2.484 -3.828 L 3.922 -2.891 C 4.234 -2.688 4.781 -2.328 4.781 -1.594 C 4.781 -0.688 3.875 -0.078 2.922 -0.078 C 1.906 -0.078 1.031 -0.812 1.031 -1.797 C 1.031 -2.719 1.719 -3.484 2.484 -3.828 Z M 2.484 -3.828 " /></g><g id="f2_glyph-1-0"><path d="M 8.531 -2.891 C 8.531 -4 8.531 -4.328 8.266 -4.719 C 7.922 -5.172 7.359 -5.25 6.953 -5.25 C 5.969 -5.25 5.469 -4.531 5.281 -4.078 C 5.109 -4.984 4.469 -5.25 3.719 -5.25 C 2.562 -5.25 2.109 -4.266 2.016 -4.031 L 2 -4.031 L 2 -5.25 L 0.375 -5.125 L 0.375 -4.781 C 1.188 -4.781 1.281 -4.688 1.281 -4.109 L 1.281 -0.875 C 1.281 -0.344 1.156 -0.344 0.375 -0.344 L 0.375 0 C 0.688 -0.031 1.328 -0.031 1.672 -0.031 C 2.016 -0.031 2.656 -0.031 2.969 0 L 2.969 -0.344 C 2.203 -0.344 2.062 -0.344 2.062 -0.875 L 2.062 -3.094 C 2.062 -4.344 2.875 -5.016 3.625 -5.016 C 4.359 -5.016 4.531 -4.406 4.531 -3.672 L 4.531 -0.875 C 4.531 -0.344 4.391 -0.344 3.625 -0.344 L 3.625 0 C 3.922 -0.031 4.578 -0.031 4.906 -0.031 C 5.25 -0.031 5.891 -0.031 6.203 0 L 6.203 -0.344 C 5.438 -0.344 5.297 -0.344 5.297 -0.875 L 5.297 -3.094 C 5.297 -4.344 6.125 -5.016 6.859 -5.016 C 7.594 -5.016 7.766 -4.406 7.766 -3.672 L 7.766 -0.875 C 7.766 -0.344 7.625 -0.344 6.859 -0.344 L 6.859 0 C 7.172 -0.031 7.812 -0.031 8.141 -0.031 C 8.484 -0.031 9.125 -0.031 9.438 0 L 9.438 -0.344 C 8.844 -0.344 8.547 -0.344 8.531 -0.703 Z M 8.531 -2.891 " /></g><g id="f2_glyph-2-0"><path d="M 2.031 -1.328 C 1.609 -0.625 1.203 -0.375 0.625 -0.344 C 0.5 -0.328 0.406 -0.328 0.406 -0.125 C 0.406 -0.047 0.469 0 0.547 0 C 0.766 0 1.297 -0.031 1.516 -0.031 C 1.859 -0.031 2.234 0 2.578 0 C 2.641 0 2.781 0 2.781 -0.219 C 2.781 -0.328 2.688 -0.344 2.625 -0.344 C 2.344 -0.375 2.125 -0.469 2.125 -0.75 C 2.125 -0.922 2.188 -1.047 2.344 -1.312 L 3.25 -2.812 L 6.281 -2.812 C 6.297 -2.703 6.297 -2.609 6.312 -2.5 C 6.344 -2.188 6.484 -0.953 6.484 -0.719 C 6.484 -0.375 5.875 -0.344 5.688 -0.344 C 5.562 -0.344 5.422 -0.344 5.422 -0.125 C 5.422 0 5.531 0 5.609 0 C 5.812 0 6.047 -0.031 6.25 -0.031 L 6.922 -0.031 C 7.656 -0.031 8.172 0 8.188 0 C 8.281 0 8.406 0 8.406 -0.219 C 8.406 -0.344 8.297 -0.344 8.125 -0.344 C 7.469 -0.344 7.453 -0.453 7.422 -0.812 L 6.688 -8.234 C 6.672 -8.484 6.625 -8.5 6.484 -8.5 C 6.375 -8.5 6.297 -8.484 6.188 -8.297 Z M 3.453 -3.156 L 5.844 -7.156 L 6.25 -3.156 Z M 3.453 -3.156 " /></g><g id="f2_glyph-2-1"><path d="M 4.359 -7.328 C 4.469 -7.766 4.516 -7.781 4.984 -7.781 L 6.531 -7.781 C 7.875 -7.781 7.875 -6.641 7.875 -6.531 C 7.875 -5.578 6.906 -4.344 5.328 -4.344 L 3.625 -4.344 Z M 6.375 -4.25 C 7.672 -4.484 8.844 -5.391 8.844 -6.484 C 8.844 -7.422 8.031 -8.125 6.672 -8.125 L 2.859 -8.125 C 2.625 -8.125 2.531 -8.125 2.531 -7.906 C 2.531 -7.781 2.625 -7.781 2.812 -7.781 C 3.531 -7.781 3.531 -7.688 3.531 -7.562 C 3.531 -7.531 3.531 -7.469 3.484 -7.281 L 1.875 -0.875 C 1.781 -0.469 1.75 -0.344 0.922 -0.344 C 0.688 -0.344 0.578 -0.344 0.578 -0.125 C 0.578 0 0.641 0 0.875 0 L 4.969 0 C 6.781 0 8.188 -1.375 8.188 -2.578 C 8.188 -3.562 7.328 -4.156 6.375 -4.25 Z M 4.672 -0.344 L 3.078 -0.344 C 2.906 -0.344 2.875 -0.344 2.812 -0.359 C 2.672 -0.375 2.672 -0.391 2.672 -0.484 C 2.672 -0.578 2.688 -0.641 2.719 -0.75 L 3.547 -4.109 L 5.781 -4.109 C 7.188 -4.109 7.188 -2.797 7.188 -2.703 C 7.188 -1.562 6.156 -0.344 4.672 -0.344 Z M 4.672 -0.344 " /></g><g id="f2_glyph-2-2"><path d="M 8.891 -8.281 C 8.891 -8.375 8.812 -8.375 8.781 -8.375 C 8.766 -8.375 8.719 -8.375 8.625 -8.266 L 7.797 -7.266 C 7.375 -7.984 6.734 -8.375 5.828 -8.375 C 3.266 -8.375 0.594 -5.781 0.594 -2.969 C 0.594 -0.984 1.984 0.25 3.734 0.25 C 4.672 0.25 5.516 -0.156 6.203 -0.734 C 7.234 -1.609 7.547 -2.766 7.547 -2.859 C 7.547 -2.969 7.453 -2.969 7.422 -2.969 C 7.312 -2.969 7.297 -2.891 7.281 -2.844 C 6.734 -0.984 5.125 -0.094 3.922 -0.094 C 2.672 -0.094 1.578 -0.906 1.578 -2.594 C 1.578 -2.969 1.688 -5.047 3.031 -6.609 C 3.688 -7.375 4.812 -8.031 5.938 -8.031 C 7.25 -8.031 7.828 -6.953 7.828 -5.734 C 7.828 -5.422 7.797 -5.172 7.797 -5.125 C 7.797 -5.016 7.922 -5.016 7.953 -5.016 C 8.078 -5.016 8.094 -5.031 8.141 -5.234 Z M 8.891 -8.281 " /></g><g id="f2_glyph-2-3"><path d="M 1.875 -0.875 C 1.766 -0.469 1.734 -0.344 0.906 -0.344 C 0.672 -0.344 0.562 -0.344 0.562 -0.125 C 0.562 0 0.625 0 0.875 0 L 4.641 0 C 7.047 0 9.391 -2.484 9.391 -5.141 C 9.391 -6.859 8.375 -8.125 6.672 -8.125 L 2.844 -8.125 C 2.625 -8.125 2.516 -8.125 2.516 -7.906 C 2.516 -7.781 2.625 -7.781 2.797 -7.781 C 3.531 -7.781 3.531 -7.688 3.531 -7.562 C 3.531 -7.531 3.531 -7.469 3.484 -7.281 Z M 4.375 -7.328 C 4.484 -7.766 4.531 -7.781 5 -7.781 L 6.312 -7.781 C 7.422 -7.781 8.453 -7.172 8.453 -5.531 C 8.453 -4.938 8.219 -2.875 7.062 -1.562 C 6.734 -1.172 5.828 -0.344 4.453 -0.344 L 3.094 -0.344 C 2.922 -0.344 2.906 -0.344 2.828 -0.359 C 2.703 -0.375 2.688 -0.391 2.688 -0.484 C 2.688 -0.578 2.719 -0.641 2.734 -0.75 Z M 4.375 -7.328 " /></g></g></defs><path fill-rule="nonzero" fill="rgb(89.99939%, 89.99939%, 89.99939%)" fill-opacity="1" stroke-width="0.39851" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M -0.002 -0.002 L 113.39 -0.002 L 113.39 -81.639 L -0.002 -68.035 Z M -0.002 -0.002 " transform="matrix(0.996067, 0, 0, -0.996067, 12.103079, 18.869487)" /><g fill="rgb(0%, 0%, 0%)" fill-opacity="1"><use xlink:href="#f2_glyph-0-0" x="55.944" y="14.786" /><use xlink:href="#f2_glyph-0-1" x="61.774" y="14.786" /></g><g fill="rgb(0%, 0%, 0%)" fill-opacity="1"><use xlink:href="#f2_glyph-1-0" x="71.487" y="14.786" /></g><g fill="rgb(0%, 0%, 0%)" fill-opacity="1"><use xlink:href="#f2_glyph-0-2" x="95.701" y="63.366" /><use xlink:href="#f2_glyph-0-3" x="101.531" y="63.366" /></g><g fill="rgb(0%, 0%, 0%)" fill-opacity="1"><use xlink:href="#f2_glyph-1-0" x="111.244" y="63.366" /></g><g fill="rgb(0%, 0%, 0%)" fill-opacity="1"><use xlink:href="#f2_glyph-0-2" x="16.187" y="56.59" /><use xlink:href="#f2_glyph-0-1" x="22.017" y="56.59" /></g><g fill="rgb(0%, 0%, 0%)" fill-opacity="1"><use xlink:href="#f2_glyph-1-0" x="31.73" y="56.59" /></g><path fill-rule="nonzero" fill="rgb(0%, 0%, 0%)" fill-opacity="1" d="M 13.094 18.871 C 13.094 18.32 12.652 17.879 12.102 17.879 C 11.555 17.879 11.109 18.32 11.109 18.871 C 11.109 19.418 11.555 19.863 12.102 19.863 C 12.652 19.863 13.094 19.418 13.094 18.871 Z M 13.094 18.871 " /><g fill="rgb(0%, 0%, 0%)" fill-opacity="1"><use xlink:href="#f2_glyph-2-0" x="7.732" y="15" /></g><path fill-rule="nonzero" fill="rgb(0%, 0%, 0%)" fill-opacity="1" d="M 126.039 18.871 C 126.039 18.32 125.594 17.879 125.047 17.879 C 124.496 17.879 124.055 18.32 124.055 18.871 C 124.055 19.418 124.496 19.863 125.047 19.863 C 125.594 19.863 126.039 19.418 126.039 18.871 Z M 126.039 18.871 " /><g fill="rgb(0%, 0%, 0%)" fill-opacity="1"><use xlink:href="#f2_glyph-2-1" x="120.316" y="15" /></g><path fill-rule="nonzero" fill="rgb(0%, 0%, 0%)" fill-opacity="1" d="M 126.039 100.188 C 126.039 99.641 125.594 99.195 125.047 99.195 C 124.496 99.195 124.055 99.641 124.055 100.188 C 124.055 100.734 124.496 101.18 125.047 101.18 C 125.594 101.18 126.039 100.734 126.039 100.188 Z M 126.039 100.188 " /><g fill="rgb(0%, 0%, 0%)" fill-opacity="1"><use xlink:href="#f2_glyph-2-2" x="120.446" y="112.196" /></g><path fill-rule="nonzero" fill="rgb(0%, 0%, 0%)" fill-opacity="1" d="M 13.094 86.637 C 13.094 86.086 12.652 85.641 12.102 85.641 C 11.555 85.641 11.109 86.086 11.109 86.637 C 11.109 87.184 11.555 87.629 12.102 87.629 C 12.652 87.629 13.094 87.184 13.094 86.637 Z M 13.094 86.637 " /><g fill="rgb(0%, 0%, 0%)" fill-opacity="1"><use xlink:href="#f2_glyph-2-3" x="7.1" y="98.642" /></g></svg></div></div></div></div><div class="tp">Do yêu cầu kĩ thuật, khi lát phẳng phần sân trường phải thoát nước về góc sân ở $C$ nên người ta lấy độ cao ở các điểm $B$, $C$, $D$ xuống thấp hơn so với độ cao ở $A$ là $10$ cm, $a$ cm, $6$ cm tương ứng. Giá trị của $a$ bằng bao nhiêu?</div></div><div class="opts"><div class="shortrow"><input type="text" class="sans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập đáp án…"><button type="button" class="chk">Kiểm tra</button></div><div class="true-ans" hidden></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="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"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P3_3" data-id="P3_3" data-kind="short" data-part="3"><div class="qtext"><div class="tp"><b>Câu <span class="qno">3</span>:</b> Trong không gian $Oxyz$, cho ba điểm $A(1;0;1)$, $B(1;1;0)$ và $C(3;4;-1)$. Phương trình đường thẳng đi qua $A$ và song song với $BC$ có dạng $\dfrac{x - 1}{2} = \dfrac{y}{m} = \dfrac{z - 1}{n}$ ($m$, $n \in \mathbb{Z}$). Tính giá trị $S = m + n$.</div></div><div class="opts"><div class="shortrow"><input type="text" class="sans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập đáp án…"><button type="button" class="chk">Kiểm tra</button></div><div class="true-ans" hidden></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="LM9T07ohC+Lk6Evby2/7+wumdg7Ve74S9UQIeB3dyZ5SLDUcxCd8BEGJ5lV9edKeqlP2hjjtL4RR3SNN26DBRPzEQntsVypSflUx0NGvYZFGsZqVv3JdPYcfzj8BZc7dNel/Vr1naD6Hd6VyKDN4wOh9oGYP7v3cZiI/sIsT0oBet7lq6Ajz3YxscnJdlAcYoAJJQiJylRkQKjjHf65NJzuYzsvXNpUX+AF5kd5YvSarD8e9Esy8UWPdxfdoNwLS/9TZhiUWbasZ+agcebOG5XI/5dR3YbxtgBlL9hiog5X2C4M5Hm76fAADNd6pSekZ5mJ2WJZhhqdfydxZvdtn6khDrchDPiWzw4U7VuDYFP9c//dZ9pjWgRrA6VHq+eIpajK3Hyqt8Gx2wVHQciykla5py0ZC0BOEOiSBRR7gPpWCnWyi0EQYmM1yZXke7b60I57pC1p6EdkQkYLx62CgXNPt6L4f2VmjOBb+EBk7HWcoJyZP0kHXVY7h/G7g+MiEe8+6xkXFOxGvKK4TTh4ib4zPE/IwzKMjLWA3qvc2+2o="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P3_4" data-id="P3_4" data-kind="short" data-part="3"><div class="qtext"><div class="tp"><b>Câu <span class="qno">4</span>:</b> Trong không gian $Oxyz$, một cabin cáp treo xuất phát từ điểm $A(-2;1;5)$ và chuyển động đều theo đường cáp có vectơ chỉ phương là $\overrightarrow{u} = (0;-2;6)$ với tốc độ là $4$ m/s (đơn vị trên mỗi trục tọa độ là mét). Giả sử sau $5$ giây kể từ lúc xuất phát, cabin đến điểm $M$. Gọi tọa độ của $M$ là $(a;b;c)$. Tính $2a + 3b + c$.</div></div><div class="opts"><div class="shortrow"><input type="text" class="sans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập đáp án…"><button type="button" class="chk">Kiểm tra</button></div><div class="true-ans" hidden></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="C+pKM/gDS4z6+UV2MaevoQFbyaNZOUjiqmgzqNPiFkxGH8sRGLuN5rSGQ+Ot9xyDheMby3KIVyc9dzEiSp6i4PFvOBJjZHSp7oNZitFVK3FBISy3BkvmyZ5qLMd2oHe3lk1IdwkVbysXfsit3MDiw2wVR9JZYeumnERH0uAijP74/FBpsZItjLfQDKd5UmOdz/ytA3JwX4lOndp6J9KZGR8A1XBN3UkZrm1wxpm4csl+nMkwxp2X0xibLb9ZA0LZbGIF+SHL7RXvEq2xlOfWmFj1S/5bAyqCmbA1SEKaDYfGBqITLW1nOjk8WHdqqhON8d2+JGAe6/NaKZFQH7A9lbAcoPehhdG2eWmM/O/bZW3kmStTvcyVI34JonR1VGzjA/6i/oKfgBvU2ObB3Gz77MujYKy/+F9nWecHGHjsBy9AJn+KZefoDwZU9JI/igi4Q4TeH6rOSLkuoUvOiYK53QRuvoQVDOq8v+p6jahpZ8s+m1IV0CGTykLz7RuC+600OX5JR93JPwuQNkJZz9pxxs11aTt95GeX2RsRe74p1gidm8DMXNFfCPtONm2XniWwS8k5xjd1ZFpdiRhileR4EpLRBkE4v5N2xYoWB8wDAcnyZUV9GmOX75uqJzRq2p2F3OSd0Xc9EMEqIr7j8bhTS9pjkBJA52EYLL9QpwV+warF3mUZOUU1o79kyh/DIIbnDY7hxz98jH/PlYNd/CJN2/lriv7jWoTCeaRoOvmdZXDIpgnT5obRkrSGHRrV3kSodIdD1VyWWpiWcpS4Jd2fjZEr11QOyMojN1eArw5J4uug2eoPOn+GIlQ22N3PpcNO9QgbcnSFiihlV9Z0fSL50LZI0WA04JLWKT2Agunx+mIdKPLHf8C29FD5WZSW7mjaGOA8/AVHkQm0A3yVOzhkQrrtOyrEnAqls4M/pSX3B4TLvTNsxfQU329LSBFWuOXHqaToorgzAeLjW36MLZ6QA+WkL/jrZEJXjuW1T2O01Qt/We6YHH+pY3Zwv4y2INfJTriIMaiSyO2syG2H43TnH3ooCmdVl/QoTbusGFW+vXRdJhm6KZKGIaNG9T9p7O7ktVFVMS1Wtph+JMC4XbZvxP4gxeu2HC7vTYMwqlx8Ti7WY9JTzIXz4+qxhAoTTH9/A48ttyDaUiKux1wRXXUtr5cEAM+TmlXYFhOBbkhrQj4TmdzQGjoTSnsImMKw2RF6wSGhLF2Vu8qx6oGI8hFXyMQ="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div></div></section>
+        <div id="moreWrap" hidden><button type="button" id="moreBtn"></button></div>
+ 
+    </main>
+ 
+    <!-- THANH ĐIỀU HƯỚNG Ở CUỐI TRANG: lên đầu, nhảy đến câu, mục lục, footer -->
+    <nav class="navbar" aria-label="Điều hướng">
+        <div class="navin">
+            <button type="button" class="nbtn" id="navTop" title="Lên đầu trang">⬆ Đầu trang</button>
+            <div class="jump">
+                <label for="navNum">Câu</label>
+                <input type="number" id="navNum" min="1" inputmode="numeric" placeholder="số">
+                <span id="navTotal"></span>
+                <button type="button" class="nbtn" id="navGo">Đi</button>
+            </div>
+            <button type="button" class="nbtn" id="navToc" title="Mục lục câu hỏi">☰ Mục lục</button>
+            <span class="nav-credit">Liên hệ ĐINH QUANG - 0813934589</span>
+        </div>
+    </nav>
+ 
+    <div class="modal" id="tocModal" role="dialog" aria-modal="true">
+        <div class="mbox">
+            <h2>Mục lục câu hỏi</h2>
+            <div class="tocleg">
+                <span class="t-correct">Đúng</span><span class="t-wrong">Sai</span><span class="t-partial">Một phần</span><span class="t-none">Chưa làm</span>
+            </div>
+            <div class="tocgrid" id="tocGrid"></div>
+            <div class="mbtns"><button type="button" class="sbtn" id="tocClose" style="background:#6c757d;">Đóng</button></div>
+        </div>
+    </div>
+ 
+    <div class="modal" id="summary" role="dialog" aria-modal="true">
+        <div class="mbox">
+            <h2>Kết quả luyện tập</h2>
+            <div id="sumBody"></div>
+            <div id="sumMsg"></div>
+            <div class="mbtns">
+                <button type="button" class="sbtn" id="sumRetry">Làm lại câu chưa đúng</button>
+                <button type="button" class="sbtn warn" id="sumRestart">Làm lại từ đầu</button>
+                <button type="button" class="sbtn" id="sumClose" style="background:#6c757d;">Đóng</button>
+            </div>
+        </div>
+    </div>
+ 
+    <script>
+        const MEDIA_SCOPE = '.question.shown';
+        // =====================================================================
+        // XỬ LÝ SVG / ẢNH (dùng chung cho quiz và trình chiếu)
+        // Mỗi template khai báo trước: const MEDIA_SCOPE = '.vung-chua-hinh, ...';
+        // =====================================================================
+        const MEDIA_SVG_SEL = MEDIA_SCOPE.split(',').map(s => s.trim() + ' svg').join(', ');
+        const MEDIA_ALL_SEL = MEDIA_SCOPE.split(',').map(s => s.trim()).flatMap(s => [s + ' svg', s + ' img']).join(', ');
+
+        // Chỉ nhận số thuần hoặc "px"; "10cm", "50%", "auto"... trả về NaN để không đọc sai đơn vị
+        function svgNum(v) {
+            if (v == null) return NaN;
+            const m = String(v).trim().match(/^([0-9]*\.?[0-9]+)(px)?$/i);
+            return m ? parseFloat(m[1]) : NaN;
+        }
+
+        // Đổi id trong từng SVG thành duy nhất để các hình không dùng nhầm clipPath/marker/gradient của nhau
+        let __svgSeq = 0;
+        function uniquifySvgIds(svg) {
+            if (svg.dataset.idsDone) return;
+            svg.dataset.idsDone = '1';
+            const withId = svg.querySelectorAll('[id]');
+            if (!withId.length) return;
+            const prefix = 'svg' + (++__svgSeq) + '_';
+            const map = {};
+            withId.forEach(n => { map[n.id] = prefix + n.id; });
+            const ids = Object.keys(map);
+            const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const urlRe = /url\(\s*(['"]?)#([^)'"\s]+)\1\s*\)/g;
+            const fixUrls = str => str.replace(urlRe, (m, q, id) => map[id] ? `url(${q}#${map[id]}${q})` : m);
+
+            svg.querySelectorAll('*').forEach(n => {
+                if (n.tagName.toLowerCase() === 'style') {
+                    let css = fixUrls(n.textContent);
+                    css = css.replace(new RegExp('#(' + ids.map(esc).join('|') + ')(?![\\w-])', 'g'), '#' + prefix + '$1');
+                    n.textContent = css;
+                    return;
+                }
+                Array.from(n.attributes).forEach(a => {
+                    if (a.name === 'id' || a.value.indexOf('#') < 0) return;
+                    if ((a.name === 'href' || a.name === 'xlink:href') && a.value.charAt(0) === '#') {
+                        const id = a.value.slice(1);
+                        if (map[id]) n.setAttribute(a.name, '#' + map[id]);
+                    } else {
+                        const nv = fixUrls(a.value);
+                        if (nv !== a.value) n.setAttribute(a.name, nv);
+                    }
+                });
+            });
+            withId.forEach(n => { n.id = map[n.id]; });
+        }
+
+        // Chuẩn hóa SVG: id duy nhất + thêm viewBox nếu thiếu để SVG co giãn đúng
+        function normalizeSvgs() {
+            document.querySelectorAll(MEDIA_SVG_SEL).forEach(svg => {
+                if (svg.closest('mjx-container')) return;
+                uniquifySvgIds(svg);
+                if (svg.dataset.normalized) return;
+                const w = svgNum(svg.getAttribute('width'));
+                const h = svgNum(svg.getAttribute('height'));
+
+                if (!svg.hasAttribute('viewBox')) {
+                    if (w > 0 && h > 0) {
+                        svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+                    } else {
+                        try {   // đang bị ẩn thì getBBox lỗi -> sẽ thử lại khi phần chứa nó hiện ra
+                            const b = svg.getBBox();
+                            if (b.width && b.height)
+                                svg.setAttribute('viewBox', `${b.x - 2} ${b.y - 2} ${b.width + 4} ${b.height + 4}`);
+                        } catch (e) { return; }
+                    }
+                }
+                if (svg.hasAttribute('viewBox')) {
+                    if (w > 0) { svg.style.width = '100%'; svg.style.maxWidth = w + 'px'; }  // kích thước gốc làm trần
+                    svg.removeAttribute('height');
+                    svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+                    svg.dataset.normalized = '1';
+                }
+            });
+        }
+
+        // Zoom: phóng to bằng cách tăng chiều rộng thật, khung tự cao theo, cuộn bằng thanh cuộn gốc
+        const __zoomRefresh = new Set();
+        let __zoomResizeTimer;
+        window.addEventListener('resize', () => {
+            clearTimeout(__zoomResizeTimer);
+            __zoomResizeTimer = setTimeout(() => __zoomRefresh.forEach(fn => fn()), 150);
+        });
+
+        function setupImageZoom() {
+            document.querySelectorAll(MEDIA_ALL_SEL).forEach(el => {
+                if (el.closest('.zoom-container') || el.closest('mjx-container') || el.classList.contains('no-zoom')) return;
+
+                const wrapper = document.createElement('div');
+                wrapper.className = 'zoom-container';
+                const viewport = document.createElement('div');
+                viewport.className = 'zoom-viewport';
+                el.parentNode.insertBefore(wrapper, el);
+                viewport.appendChild(el);
+                wrapper.appendChild(viewport);
+                el.classList.add('zoom-media');
+
+                let scale = 1;
+                const STEP = 0.25, MIN = 1, MAX = 4;
+
+                const toolbar = document.createElement('div');
+                toolbar.className = 'zoom-toolbar';
+                const mk = (txt, title) => {
+                    const b = document.createElement('button');
+                    b.type = 'button'; b.className = 'zoom-btn'; b.innerHTML = txt; b.title = title;
+                    b.setAttribute('aria-label', title);
+                    return b;
+                };
+                const btnIn = mk('➕', 'Phóng to'), btnOut = mk('➖', 'Thu nhỏ'), btnReset = mk('↺', 'Mặc định');
+
+                function apply(newScale) {
+                    const cx = viewport.scrollWidth ? (viewport.scrollLeft + viewport.clientWidth / 2) / viewport.scrollWidth : 0.5;
+                    const cy = viewport.scrollHeight ? (viewport.scrollTop + viewport.clientHeight / 2) / viewport.scrollHeight : 0.5;
+
+                    scale = Math.min(MAX, Math.max(MIN, Math.round(newScale * 100) / 100));
+
+                    el.classList.remove('zoomed');
+                    el.style.removeProperty('--zw');
+                    const base = el.getBoundingClientRect().width;   // chiều rộng vừa khung hiện tại
+                    if (scale > 1 && base > 0) {
+                        el.style.setProperty('--zw', (base * scale) + 'px');
+                        el.classList.add('zoomed');
+                        viewport.scrollLeft = cx * viewport.scrollWidth - viewport.clientWidth / 2;
+                        viewport.scrollTop = cy * viewport.scrollHeight - viewport.clientHeight / 2;
+                    }
+                    viewport.classList.toggle('can-pan', el.classList.contains('zoomed'));
+                    btnIn.disabled = scale >= MAX;
+                    btnOut.disabled = scale <= MIN;
+                }
+
+                btnIn.onclick = () => apply(scale + STEP);
+                btnOut.onclick = () => apply(scale - STEP);
+                btnReset.onclick = () => apply(1);
+                __zoomRefresh.add(() => { if (scale > 1) apply(scale); });
+
+                // Ctrl + lăn chuột để zoom, nhấp đúp để phóng to/reset
+                viewport.addEventListener('wheel', e => {
+                    if (!e.ctrlKey) return;
+                    e.preventDefault();
+                    apply(scale + (e.deltaY < 0 ? STEP : -STEP));
+                }, { passive: false });
+                viewport.addEventListener('dblclick', () => apply(scale > 1 ? 1 : 2));
+
+                // Kéo thả bằng chuột (cảm ứng dùng cuộn gốc của trình duyệt)
+                let dragging = false, sx = 0, sy = 0, sl = 0, st = 0;
+                viewport.addEventListener('pointerdown', e => {
+                    if (e.pointerType !== 'mouse' || !el.classList.contains('zoomed')) return;
+                    dragging = true; sx = e.clientX; sy = e.clientY; sl = viewport.scrollLeft; st = viewport.scrollTop;
+                    viewport.setPointerCapture(e.pointerId);
+                    viewport.classList.add('dragging');
+                });
+                viewport.addEventListener('pointermove', e => {
+                    if (!dragging) return;
+                    viewport.scrollLeft = sl - (e.clientX - sx);
+                    viewport.scrollTop = st - (e.clientY - sy);
+                });
+                const stop = () => { dragging = false; viewport.classList.remove('dragging'); };
+                viewport.addEventListener('pointerup', stop);
+                viewport.addEventListener('pointercancel', stop);
+
+                toolbar.append(btnIn, btnOut, btnReset);
+                wrapper.appendChild(toolbar);
+                apply(1);
+            });
+        }
+
+        // Bọc từng <table> trong khung cuộn ngang (bỏ qua bảng của MathJax hoặc bảng đã được bọc)
+        const MEDIA_TABLE_SEL = MEDIA_SCOPE.split(',').map(s => s.trim() + ' table').join(', ');
+        function wrapTables() {
+            document.querySelectorAll(MEDIA_TABLE_SEL).forEach(t => {
+                if (t.closest('mjx-container, .table-scroll, .table-responsive, #tblOverlay')) return;
+                if (!t.parentNode) return;
+                const w = document.createElement('div');
+                w.className = 'table-scroll';
+                t.parentNode.insertBefore(w, t);
+                w.appendChild(t);
+            });
+        }
+
+        // ---- Bảng rộng: gợi ý vuốt ngang, cột đầu cố định, nút xem toàn màn hình ----
+        const __tblRefresh = [];
+        window.addEventListener('resize', () => __tblRefresh.forEach(fn => fn()));
+        function tblState(box, sc) {
+            const over = sc.scrollWidth > sc.clientWidth + 2;
+            box.classList.toggle('has-scroll', over);
+            box.classList.toggle('at-end', !over || sc.scrollLeft + sc.clientWidth >= sc.scrollWidth - 2);
+        }
+        function enhanceTables() {
+            document.querySelectorAll('.table-responsive, .table-scroll').forEach(sc => {
+                if (sc.dataset.tblDone || sc.closest('#tblOverlay')) return;
+                const table = sc.querySelector('table');
+                if (!table || !sc.parentNode) return;
+                sc.dataset.tblDone = '1';
+                const box = document.createElement('div'); box.className = 'tbl-box';
+                const hint = document.createElement('div'); hint.className = 'tbl-hint';
+                const msg = document.createElement('span'); msg.textContent = '\u2194 Vuốt ngang để xem thêm';
+                const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'tbl-open'; btn.textContent = '\u26F6 Xem toàn màn hình';
+                btn.addEventListener('click', e => { e.stopPropagation(); openTableOverlay(table); });
+                hint.append(msg, btn);
+                const wrap = document.createElement('div'); wrap.className = 'tbl-wrap';
+                const fade = document.createElement('div'); fade.className = 'tbl-fade';
+                sc.parentNode.insertBefore(box, sc);
+                box.append(hint, wrap);
+                wrap.append(sc, fade);
+                const first = table.rows[0];
+                if (first && first.cells.length >= 4 && first.cells[0].colSpan === 1 && first.cells[0].rowSpan === 1) table.classList.add('sticky-first');
+                const upd = () => tblState(box, sc);
+                sc.addEventListener('scroll', upd, { passive: true });
+                if (window.ResizeObserver) new ResizeObserver(upd).observe(table);
+                __tblRefresh.push(upd);
+                upd();
+            });
+        }
+        let tblOv = null, tblScale = 1;
+        function closeTableOverlay() {
+            if (!tblOv) return;
+            tblOv.classList.remove('open');
+            document.documentElement.style.overflow = '';
+        }
+        function openTableOverlay(table) {
+            if (!tblOv) {
+                tblOv = document.createElement('div'); tblOv.id = 'tblOverlay';
+                tblOv.innerHTML = '<div class="tbl-ov-bar"><span class="ttl">Kéo để xem; A+ / A\u2212 đổi cỡ chữ</span>'
+                    + '<button type="button" class="zoom-btn" data-a="-">A\u2212</button><button type="button" class="zoom-btn" data-a="+">A+</button>'
+                    + '<button type="button" class="zoom-btn" data-a="x">\u2715 Đóng</button></div><div class="tbl-ov-body"></div>';
+                document.body.appendChild(tblOv);
+                tblOv.addEventListener('click', e => {
+                    const b = e.target.closest('button[data-a]');
+                    if (!b) return;
+                    if (b.dataset.a === 'x') { closeTableOverlay(); return; }
+                    tblScale = Math.min(2.6, Math.max(0.6, tblScale + (b.dataset.a === '+' ? 0.2 : -0.2)));
+                    tblOv.style.setProperty('--tbl-s', tblScale);
+                });
+                window.addEventListener('keydown', e => {                 // đang xem bảng: không để phím chuyển câu / slide
+                    if (!tblOv.classList.contains('open')) return;
+                    e.stopImmediatePropagation();
+                    if (e.key === 'Escape') closeTableOverlay();
+                }, true);
+            }
+            const body = tblOv.querySelector('.tbl-ov-body');
+            body.innerHTML = '';
+            const c = table.cloneNode(true);
+            c.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+            c.classList.remove('sticky-first');
+            body.appendChild(c);
+            tblScale = 1;
+            tblOv.style.setProperty('--tbl-s', 1);
+            tblOv.classList.add('open');
+            document.documentElement.style.overflow = 'hidden';
+            body.scrollTo(0, 0);
+        }
+
+        function initMedia() { wrapTables(); enhanceTables(); normalizeSvgs(); setupImageZoom(); }
+
+        window.addEventListener('load', () => setTimeout(initMedia, 300));
+
+ 
+        // =====================================================================
+        // LUYỆN TẬP
+        // =====================================================================
+        const KEY = {"P1_1": {"k": "mc", "a": "B"}, "P1_2": {"k": "mc", "a": "B"}, "P1_3": {"k": "mc", "a": "B"}, "P1_4": {"k": "mc", "a": "C"}, "P1_5": {"k": "mc", "a": "B"}, "P1_6": {"k": "mc", "a": "B"}, "P1_7": {"k": "mc", "a": "C"}, "P1_8": {"k": "mc", "a": "A"}, "P1_9": {"k": "mc", "a": "B"}, "P1_10": {"k": "mc", "a": "A"}, "P1_11": {"k": "mc", "a": "C"}, "P1_12": {"k": "mc", "a": "A"}, "P2_1": {"k": "tf"}, "P2_2": {"k": "tf"}, "P3_1": {"k": "short", "a": "1,8"}, "P3_2": {"k": "short", "a": "17,2"}, "P3_3": {"k": "short", "a": "2"}, "P3_4": {"k": "short", "a": "4"}};                 // { id: {k:'mc', a:'B'} | {k:'tf'} | {k:'short', a:'-4'} }
+        const MAX_SCORE = 7;
+        const TF_PTS = [0, 0.1, 0.25, 0.5, 1];    // thang điểm đúng/sai theo số ý đúng
+ 
+        const $ = (s, r) => (r || document).querySelector(s);
+        const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+        const fmt = x => (Math.round(x * 100) / 100).toString().replace('.', ',');
+        function hashStr(str) { let h = 5381; for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+        function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+ 
+        // ---- trạng thái được lưu ----
+        const STORE_KEY = 'practice:v1:' + location.pathname + '|' + hashStr(document.title + JSON.stringify(KEY));
+        if (/[?&]reset=1(&|$)/.test(location.search)) { try { localStorage.removeItem(STORE_KEY); } catch (e) {} }
+        let state = {};
+        try { state = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { state = {}; }
+        state.ans = state.ans || {};              // id -> đáp án đã chọn
+        state.copts = state.copts || {};          // id -> thứ tự phương án (chữ cái gốc)
+        state.set = Object.assign({ sq: false, sc: false, hide: false }, state.set || {});
+        function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} }
+ 
+        // ---- dữ liệu DOM ----
+        const questions = $$('.question');
+        const byId = {};
+        questions.forEach(q => { byId[q.dataset.id] = q; });
+        const ORIG_Q = questions.map(q => q.dataset.id);
+        const ORIG_CH = {};
+        questions.forEach(q => { if (q.dataset.kind === 'mc') ORIG_CH[q.dataset.id] = $$('.opt', q).map(o => o.dataset.k); });
+        const res = {};                           // id -> {status, pts, max}
+        let summaryShown = false;
+ 
+        // =====================================================================
+        // TẢI THEO KHỐI (mỗi đợt BLOCK câu)
+        // =====================================================================
+        const BLOCK = 5;
+        let shownCount = 0;                       // số câu (theo thứ tự đang hiển thị) đã hiện
+        let io = null;
+        let pendingJump = null;                   // câu đang được nhảy tới (giữ vị trí khi các khối phía trên dàn chữ xong)
+        function keepJump() { if (pendingJump) scrollToQuestion(pendingJump, false); }
+ 
+        // Dàn chữ toán + xử lý hình cho một số phần tử; xếp hàng để không chạy chồng nhau
+        function typesetNodes(nodes) {
+            const run = () => {
+                if (window.MathJax && MathJax.startup && MathJax.startup.promise) {
+                    MathJax.startup.promise = MathJax.startup.promise
+                        .then(() => MathJax.typesetPromise(nodes))
+                        .then(() => { initMedia(); rearm(); keepJump(); })
+                        .catch(err => console.warn(err));
+                } else setTimeout(run, 150);      // MathJax chưa tải xong
+            };
+            run();
+        }
+        function typesetQuestions(els) {
+            const nodes = [];
+            els.forEach(q => { const a = $('.qtext', q), b = $('.opts', q); if (a) nodes.push(a); if (b) nodes.push(b); });
+            typesetNodes(nodes);
+        }
+        function rearm() {                        // mốc cuối vẫn trong tầm nhìn thì tự tải tiếp
+            const s = $('#moreWrap');
+            if (io && s && !s.hidden) { io.unobserve(s); io.observe(s); }
+        }
+ 
+        function visibleQuestion(q) { return !(state.set.hide && q.classList.contains('done-hide')); }
+        function markDone() { questions.forEach(q => { if (q.classList.contains('s-correct')) q.classList.add('done-hide'); }); }
+        function syncParts() { $$('.part').forEach(p => { p.hidden = !p.querySelector('.question.shown'); }); }
+        function updateMore() {
+            const left = Math.max(questions.length - shownCount, 0);
+            $('#moreWrap').hidden = left <= 0;
+            $('#moreBtn').textContent = 'Tải thêm ' + Math.min(BLOCK, left) + ' câu (còn ' + left + ')';
+        }
+ 
+        // Hiện thêm n câu. exact=true: đếm cả câu đang bị ẩn do "Ẩn câu đã đúng"
+        function revealMore(n, exact) {
+            const all = $$('.question');
+            if (shownCount >= all.length) return;
+            const els = [];
+            let added = 0;
+            while (shownCount < all.length && added < n) {
+                const q = all[shownCount++];
+                q.classList.add('shown');
+                els.push(q);
+                if (exact || visibleQuestion(q)) added++;
+            }
+            state.shown = shownCount;
+            save();
+            syncParts();
+            updateMore();
+            typesetQuestions(els);
+        }
+        function resetShown() { questions.forEach(q => q.classList.remove('shown')); shownCount = 0; }
+        function fillBlock() {                    // luôn có đủ câu chưa ẩn để làm
+            const vis = $$('.question.shown').filter(visibleQuestion).length;
+            if (vis < BLOCK) revealMore(BLOCK - vis);
+        }
+ 
+        // ---- bố cục: thứ tự câu, thứ tự phương án, số câu ----
+        function currentOrder() { return $$('.question').map(q => q.dataset.id); }
+        function applyOrder(order) { order.forEach(id => { const q = byId[id]; if (q) q.parentNode.appendChild(q); }); }
+        function renumber() { $$('.question').forEach((q, i) => { const n = $('.qno', q); if (n) n.textContent = i + 1; }); }
+        function layoutChoices(q, letters) {
+            const box = $('.opts', q);
+            letters.forEach((L, i) => {
+                const o = $('.opt[data-k="' + L + '"]', box);
+                if (o) { box.appendChild(o); $('.lab', o).textContent = 'ABCDEFGH'[i] + '.'; }
+            });
+            state.copts[q.dataset.id] = letters;
+        }
+        function arrangeChoices(q) {
+            const base = ORIG_CH[q.dataset.id].slice();
+            layoutChoices(q, state.set.sc ? shuffle(base) : base);
+        }
+        function applyLayout(fresh) {
+            if (fresh) {
+                applyOrder(ORIG_Q);
+                if (state.set.sq) $$('.qlist').forEach(box => shuffle(Array.from(box.children)).forEach(q => box.appendChild(q)));
+                state.order = currentOrder();
+                state.copts = {};
+                questions.forEach(q => { if (q.dataset.kind === 'mc') arrangeChoices(q); });
+            }
+            renumber();
+            save();
+            if (fresh) { resetShown(); revealMore(BLOCK, true); }
+        }
+ 
+        // ---- thống kê ----
+        function updateStats() {
+            const ids = Object.keys(res);
+            let score = 0, ok = 0;
+            ids.forEach(id => { score += res[id].pts; if (res[id].status === 'correct') ok++; });
+            const total = questions.length;
+            $('#stStats').textContent = 'Đã làm ' + ids.length + '/' + total + ' · Đúng ' + ok + ' · ' + fmt(score) + '/' + fmt(MAX_SCORE) + ' điểm';
+            $('#barFill').style.width = (total ? ids.length / total * 100 : 0) + '%';
+        }
+ 
+        function finish(q, status, pts, max, silent) {
+            const id = q.dataset.id;
+            res[id] = { status: status, pts: pts, max: max };
+            q.classList.remove('s-correct', 's-wrong', 's-partial');
+            q.classList.add('s-' + status);
+            const fb = $('.fb', q);
+            fb.textContent = status === 'correct' ? '✔ Chính xác' : (status === 'partial' ? '½ Đúng một phần' : '✘ Chưa đúng');
+            fb.className = 'fb f-' + status;
+            const sb = $('.sol-btn', q);
+            if (sb) sb.hidden = false;
+            updateStats();
+            if (!silent) maybeShowSummary();
+        }
+ 
+        // ---- trả lời: trắc nghiệm ----
+        function answerMC(q, val, silent) {
+            if (q.dataset.done) return;
+            const id = q.dataset.id, correct = KEY[id].a;
+            q.dataset.done = '1';
+            $$('.opt', q).forEach(o => {
+                o.classList.add('locked');
+                if (o.dataset.k === correct) o.classList.add('correct');
+                else if (o.dataset.k === val) o.classList.add('wrong');
+            });
+            if (!silent) { state.ans[id] = val; save(); }
+            const ok = (val === correct);
+            finish(q, ok ? 'correct' : 'wrong', ok ? 0.25 : 0, 0.25, silent);
+        }
+ 
+        // ---- trả lời: đúng/sai từng ý ----
+        function pickTF(q, row, val, silent) {
+            if (row.dataset.val) return;
+            row.dataset.val = val;
+            const ok = (val === row.dataset.ans);
+            $$('.tfb button', row).forEach(b => {
+                b.disabled = true;
+                if (b.dataset.v === row.dataset.ans) b.classList.add('correct');
+                else if (b.dataset.v === val) b.classList.add('wrong');
+            });
+            row.classList.add(ok ? 'r-ok' : 'r-bad');
+            const rows = $$('.tfrow', q);
+            const map = {};
+            rows.forEach(r => { if (r.dataset.val) map[r.dataset.k] = r.dataset.val; });
+            if (!silent) { state.ans[q.dataset.id] = map; save(); }
+            if (Object.keys(map).length === rows.length) {
+                const c = rows.filter(r => r.dataset.val === r.dataset.ans).length;
+                const pts = rows.length === 4 ? TF_PTS[c] : (c / rows.length);
+                q.dataset.done = '1';
+                finish(q, c === rows.length ? 'correct' : (c === 0 ? 'wrong' : 'partial'), pts, 1, silent);
+            }
+        }
+ 
+        // ---- trả lời: trả lời ngắn ----
+        function norm(s) { return s.replace(/\u2212/g, '-').replace(/,/g, '.').replace(/\s+/g, ''); }
+        function sameAns(a, b) {
+            a = norm(a); b = norm(b);
+            if (a === '' || b === '') return false;
+            if (a === b) return true;
+            const x = Number(a), y = Number(b);
+            return isFinite(x) && isFinite(y) && Math.abs(x - y) < 1e-9;
+        }
+        function checkShort(q, silent, text) {
+            if (q.dataset.done) return;
+            const id = q.dataset.id, inp = $('.sans', q);
+            if (text !== undefined) inp.value = text;
+            if (norm(inp.value) === '') { if (!silent) inp.focus(); return; }
+            q.dataset.done = '1';
+            inp.readOnly = true;
+            $('.chk', q).disabled = true;
+            const ok = sameAns(inp.value, KEY[id].a);
+            inp.classList.add(ok ? 'correct' : 'wrong');
+            const ta = $('.true-ans', q);
+            ta.textContent = 'Đáp án đúng: ' + KEY[id].a;
+            ta.hidden = false;
+            if (!silent) { state.ans[id] = inp.value; save(); }
+            finish(q, ok ? 'correct' : 'wrong', ok ? 0.5 : 0, 0.5, silent);
+        }
+ 
+        // ---- lời giải (chỉ dàn chữ ở lần mở đầu tiên) ----
+        function toggleSol(q, btn) {
+            const s = $('.solution-box', q);
+            if (!s) return;
+            const open = s.style.display === 'block';
+            s.style.display = open ? 'none' : 'block';
+            btn.textContent = open ? 'Xem lời giải' : 'Ẩn lời giải';
+            if (!open) {
+                initMedia();
+                if (!s.dataset.ts) { s.dataset.ts = '1'; typesetNodes([s]); }
+            }
+        }
+ 
+        // ---- làm lại ----
+        function resetQuestion(q) {
+            const id = q.dataset.id;
+            delete q.dataset.done; delete res[id]; delete state.ans[id];
+            q.classList.remove('s-correct', 's-wrong', 's-partial', 'done-hide');
+            $$('.opt', q).forEach(o => o.classList.remove('locked', 'correct', 'wrong'));
+            $$('.tfrow', q).forEach(r => {
+                delete r.dataset.val;
+                r.classList.remove('r-ok', 'r-bad');
+                $$('.tfb button', r).forEach(b => { b.disabled = false; b.classList.remove('correct', 'wrong'); });
+            });
+            const inp = $('.sans', q);
+            if (inp) { inp.value = ''; inp.readOnly = false; inp.classList.remove('correct', 'wrong'); $('.chk', q).disabled = false; }
+            const ta = $('.true-ans', q); if (ta) ta.hidden = true;
+            const fb = $('.fb', q); fb.textContent = ''; fb.className = 'fb';
+            const sb = $('.sol-btn', q); if (sb) { sb.hidden = true; sb.textContent = 'Xem lời giải'; }
+            const s = $('.solution-box', q); if (s) s.style.display = 'none';
+        }
+ 
+        function retryWrong() {
+            questions.forEach(q => {
+                const id = q.dataset.id, r = res[id];
+                if (r && r.status === 'correct') return;
+                if (q.dataset.done || state.ans[id]) {
+                    resetQuestion(q);
+                    if (q.dataset.kind === 'mc') arrangeChoices(q);
+                }
+            });
+            state.set.hide = true;
+            $('#optHide').checked = true;
+            document.body.classList.add('hide-done');
+            markDone();                           // chỉ ẩn các câu đã đúng TẠI THỜI ĐIỂM này
+            summaryShown = false;
+            save(); updateStats(); closeSummary();
+            fillBlock();
+            setTimeout(() => {
+                const f = $$('.question.shown').find(visibleQuestion);
+                if (f) f.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 120);
+        }
+ 
+        function restart(ask) {
+            if (ask && Object.keys(res).length && !confirm('Xoá toàn bộ kết quả và làm lại từ đầu?')) return;
+            questions.forEach(resetQuestion);
+            state.ans = {};
+            applyLayout(true);
+            $('#note').textContent = '';
+            summaryShown = false;
+            closeSummary(); updateStats();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+ 
+        // ---- bảng kết quả ----
+        function buildSummary() {
+            let score = 0;
+            const byPart = {};
+            questions.forEach(q => {
+                const p = q.dataset.part;
+                const b = byPart[p] = byPart[p] || { n: 0, ok: 0, part: 0, done: 0 };
+                b.n++;
+                const r = res[q.dataset.id];
+                if (r) { b.done++; score += r.pts; if (r.status === 'correct') b.ok++; else if (r.status === 'partial') b.part++; }
+            });
+            const pct = MAX_SCORE > 0 ? score / MAX_SCORE * 100 : 0;
+            const names = { 1: 'Phần 1 · Trắc nghiệm', 2: 'Phần 2 · Đúng/Sai', 3: 'Phần 3 · Trả lời ngắn' };
+            let html = '<div class="bigscore">' + fmt(score) + ' / ' + fmt(MAX_SCORE) + '</div><div class="pct">' + Math.round(pct) + '%</div><ul class="plist">';
+            Object.keys(byPart).sort().forEach(p => {
+                const b = byPart[p];
+                html += '<li><span>' + names[p] + '</span><b>' + b.ok + '/' + b.n + ' đúng' +
+                        (b.part ? ' · ' + b.part + ' một phần' : '') + (b.done < b.n ? ' · ' + (b.n - b.done) + ' chưa làm' : '') + '</b></li>';
+            });
+            html += '</ul>';
+            $('#sumBody').innerHTML = html;
+            $('#sumMsg').textContent = pct >= 80 ? 'Rất tốt!' : (pct >= 50 ? 'Khá ổn, hãy ôn lại các câu chưa đúng.' : 'Hãy xem lại lời giải và thử lại.');
+            const notOk = questions.filter(q => { const r = res[q.dataset.id]; return !r || r.status !== 'correct'; }).length;
+            $('#sumRetry').hidden = (notOk === 0);
+        }
+        function openSummary() { buildSummary(); $('#summary').classList.add('open'); }
+        function closeSummary() { $('#summary').classList.remove('open'); }
+        function maybeShowSummary() {
+            if (!summaryShown && Object.keys(res).length === questions.length) { summaryShown = true; openSummary(); }
+        }
+ 
+        // ---- sự kiện ----
+        document.addEventListener('click', e => {
+            if (e.target.closest('.zoom-toolbar')) return;           // nút phóng to/thu nhỏ ảnh không tính là chọn đáp án
+            const opt = e.target.closest('.opt');
+            if (opt) { answerMC(opt.closest('.question'), opt.dataset.k); return; }
+            const tb = e.target.closest('.tfb button');
+            if (tb) { const row = tb.closest('.tfrow'); pickTF(row.closest('.question'), row, tb.dataset.v); return; }
+            const cb = e.target.closest('.chk');
+            if (cb) { checkShort(cb.closest('.question')); return; }
+            const sb = e.target.closest('.sol-btn');
+            if (sb) { toggleSol(sb.closest('.question'), sb); }
+        });
+        document.addEventListener('keydown', e => {
+            const t = e.target;
+            if (e.key === 'Enter' && t.classList && t.classList.contains('sans')) { e.preventDefault(); checkShort(t.closest('.question')); }
+            else if ((e.key === 'Enter' || e.key === ' ') && t.classList && t.classList.contains('opt')) { e.preventDefault(); answerMC(t.closest('.question'), t.dataset.k); }
+            else if (e.key === 'Escape') { closeSummary(); closeToc(); }
+        });
+        $('#btnResult').onclick = openSummary;
+        $('#btnRetry').onclick = retryWrong;
+        $('#btnRestart').onclick = () => restart(true);
+        $('#sumRetry').onclick = retryWrong;
+        $('#sumRestart').onclick = () => restart(false);
+        $('#sumClose').onclick = closeSummary;
+        $('#summary').addEventListener('click', e => { if (e.target.id === 'summary') closeSummary(); });
+        $('#moreBtn').onclick = () => revealMore(BLOCK);
+ 
+        function onLayoutSetting() {
+            save();
+            if (Object.keys(state.ans).length === 0) { applyLayout(true); $('#note').textContent = ''; }
+            else $('#note').textContent = 'Tuỳ chọn trộn sẽ áp dụng khi bấm “Làm lại từ đầu”.';
+        }
+        $('#optSQ').checked = state.set.sq;
+        $('#optSC').checked = state.set.sc;
+        $('#optHide').checked = state.set.hide;
+        $('#optSQ').onchange = e => { state.set.sq = e.target.checked; onLayoutSetting(); };
+        $('#optSC').onchange = e => { state.set.sc = e.target.checked; onLayoutSetting(); };
+        $('#optHide').onchange = e => {
+            state.set.hide = e.target.checked;
+            document.body.classList.toggle('hide-done', state.set.hide);
+            if (state.set.hide) markDone(); else questions.forEach(q => q.classList.remove('done-hide'));
+            save(); fillBlock();
+        };
+        document.body.classList.toggle('hide-done', state.set.hide);
+ 
+        // =====================================================================
+        // THANH ĐIỀU HƯỚNG: lên đầu, nhảy đến câu, mục lục
+        // =====================================================================
+        function scrollToQuestion(q, smooth) { q.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' }); }
+ 
+        function jumpTo(n) {
+            const all = $$('.question');
+            if (!all.length) return;
+            n = Math.min(Math.max(parseInt(n, 10) || 1, 1), all.length);
+            const q = all[n - 1];
+            if (n > shownCount) revealMore(n - shownCount, true);                    // câu chưa được tải -> tải tới câu đó
+            if (q.classList.contains('done-hide')) q.classList.remove('done-hide');  // câu đang bị ẩn do "Ẩn câu đã đúng" -> cho hiện
+            pendingJump = q;
+            setTimeout(() => { if (pendingJump === q) pendingJump = null; }, 5000);
+            scrollToQuestion(q, false);
+            q.classList.remove('flash'); void q.offsetWidth; q.classList.add('flash');
+            setTimeout(() => q.classList.remove('flash'), 1800);
+            $('#navNum').value = n;
+        }
+        // người dùng tự cuộn thì thôi giữ vị trí
+        ['wheel', 'touchstart', 'mousedown'].forEach(ev => window.addEventListener(ev, () => { pendingJump = null; }, { passive: true }));
+        window.addEventListener('keydown', e => { if (e.key !== 'Enter') pendingJump = null; });
+ 
+        function openToc() {
+            const grid = $('#tocGrid');
+            grid.textContent = '';
+            $$('.question').forEach((q, i) => {
+                const r = res[q.dataset.id];
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'tocitem ' + (r ? 't-' + r.status : 't-none');
+                b.textContent = i + 1;
+                b.title = 'Câu ' + (i + 1) + (r ? (r.status === 'correct' ? ' · đúng' : (r.status === 'partial' ? ' · một phần' : ' · sai')) : ' · chưa làm');
+                b.onclick = () => { closeToc(); jumpTo(i + 1); };
+                grid.appendChild(b);
+            });
+            $('#tocModal').classList.add('open');
+        }
+        function closeToc() { $('#tocModal').classList.remove('open'); }
+ 
+        $('#navTotal').textContent = '/ ' + questions.length;
+        $('#navNum').max = questions.length;
+        $('#navTop').onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+        $('#navGo').onclick = () => { const v = $('#navNum').value; if (v !== '') jumpTo(v); else $('#navNum').focus(); };
+        $('#navNum').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('#navGo').click(); } });
+        $('#navToc').onclick = openToc;
+        $('#tocClose').onclick = closeToc;
+        $('#tocModal').addEventListener('click', e => { if (e.target.id === 'tocModal') closeToc(); });
+ 
+        // tự tải khối tiếp theo khi cuộn gần cuối
+        if ('IntersectionObserver' in window) {
+            io = new IntersectionObserver(entries => {
+                if (entries.some(e => e.isIntersecting)) revealMore(BLOCK);
+            }, { rootMargin: '300px 0px' });
+            io.observe($('#moreWrap'));
+        }
+ 
+        // ---- khởi tạo: khôi phục thứ tự, đáp án đã lưu, rồi hiện khối đầu ----
+        if (state.order && state.order.length === questions.length) applyOrder(state.order);
+        questions.forEach(q => {
+            if (q.dataset.kind !== 'mc') return;
+            const l = state.copts[q.dataset.id];
+            if (l && l.length === ORIG_CH[q.dataset.id].length) layoutChoices(q, l); else arrangeChoices(q);
+        });
+        state.order = currentOrder();
+        renumber();
+        Object.keys(state.ans).forEach(id => {
+            const q = byId[id];
+            if (!q) return;
+            const a = state.ans[id], kind = q.dataset.kind;
+            if (kind === 'mc') answerMC(q, a, true);
+            else if (kind === 'tf') Object.keys(a).forEach(k => { const row = $('.tfrow[data-k="' + k + '"]', q); if (row) pickTF(q, row, a[k], true); });
+            else if (kind === 'short') checkShort(q, true, a);
+        });
+        summaryShown = (questions.length > 0 && Object.keys(res).length === questions.length);   // mở lại trang không bật lại hộp kết quả
+        if (state.set.hide) markDone();
+        (function () {
+            // số câu cần hiện ngay: ít nhất 1 khối, đủ bao gồm câu đã làm và số câu đã hiện lần trước
+            const all = $$('.question');
+            let need = Math.max(BLOCK, state.shown || 0);
+            all.forEach((q, i) => { if (state.ans[q.dataset.id]) need = Math.max(need, i + 1); });
+            need = Math.min(all.length, Math.ceil(need / BLOCK) * BLOCK);
+            revealMore(need, true);
+        })();
+        updateStats();
+        save();
+    </script>
+<script>
+(function () {
+    'use strict';
+    var CFG = {"s": "d662/00XfOyu720MfliAPw==", "i": 60000, "c": "VLKrv7mkGafTFmip", "m": "practice", "g": ".sol-btn", "r": true, "t": false};
+    // ---------------- SHA-256 / PBKDF2 (thuần JS, dùng WebCrypto khi có) ----------------
+    var K = new Int32Array([0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+        0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786,
+        0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7,
+        0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb,
+        0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+        0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f,
+        0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2]);
+    var IV = new Int32Array([0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19]);
+    var W = new Int32Array(64);
+    function blk(H, m, o) {
+        var i, x, y, t1, t2;
+        for (i = 0; i < 16; i++) W[i] = m[o + 4 * i] << 24 | m[o + 4 * i + 1] << 16 | m[o + 4 * i + 2] << 8 | m[o + 4 * i + 3];
+        for (i = 16; i < 64; i++) {
+            x = W[i - 15]; y = W[i - 2];
+            W[i] = (W[i - 16] + ((x >>> 7 | x << 25) ^ (x >>> 18 | x << 14) ^ (x >>> 3)) + W[i - 7] +
+                    ((y >>> 17 | y << 15) ^ (y >>> 19 | y << 13) ^ (y >>> 10))) | 0;
+        }
+        var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+        for (i = 0; i < 64; i++) {
+            t1 = (h + ((e >>> 6 | e << 26) ^ (e >>> 11 | e << 21) ^ (e >>> 25 | e << 7)) + ((e & f) ^ (~e & g)) + K[i] + W[i]) | 0;
+            t2 = (((a >>> 2 | a << 30) ^ (a >>> 13 | a << 19) ^ (a >>> 22 | a << 10)) + ((a & b) ^ (a & c) ^ (b & c))) | 0;
+            h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+        }
+        H[0] = H[0] + a | 0; H[1] = H[1] + b | 0; H[2] = H[2] + c | 0; H[3] = H[3] + d | 0;
+        H[4] = H[4] + e | 0; H[5] = H[5] + f | 0; H[6] = H[6] + g | 0; H[7] = H[7] + h | 0;
+    }
+    function out(H, d, o) {
+        for (var i = 0; i < 8; i++) { var x = H[i]; d[o + 4 * i] = x >>> 24; d[o + 4 * i + 1] = x >>> 16 & 255; d[o + 4 * i + 2] = x >>> 8 & 255; d[o + 4 * i + 3] = x & 255; }
+    }
+    function cat() {
+        var n = 0, i, o = 0;
+        for (i = 0; i < arguments.length; i++) n += arguments[i].length;
+        var r = new Uint8Array(n);
+        for (i = 0; i < arguments.length; i++) { r.set(arguments[i], o); o += arguments[i].length; }
+        return r;
+    }
+    function sha256(b) {
+        var n = b.length, nb = ((n + 72) >> 6) << 6, m = new Uint8Array(nb), H = new Int32Array(IV), r = new Uint8Array(32);
+        m.set(b); m[n] = 0x80;
+        var hi = Math.floor(n / 0x20000000), lo = (n * 8) >>> 0;
+        m[nb - 8] = hi >>> 24; m[nb - 7] = hi >>> 16 & 255; m[nb - 6] = hi >>> 8 & 255; m[nb - 5] = hi & 255;
+        m[nb - 4] = lo >>> 24; m[nb - 3] = lo >>> 16 & 255; m[nb - 2] = lo >>> 8 & 255; m[nb - 1] = lo & 255;
+        for (var o = 0; o < nb; o += 64) blk(H, m, o);
+        out(H, r, 0);
+        return r;
+    }
+    function hmac(k, msg) {
+        if (k.length > 64) k = sha256(k);
+        var ip = new Uint8Array(64), op = new Uint8Array(64);
+        for (var i = 0; i < 64; i++) { var x = i < k.length ? k[i] : 0; ip[i] = x ^ 0x36; op[i] = x ^ 0x5c; }
+        return sha256(cat(op, sha256(cat(ip, msg))));
+    }
+    function pbkdf2js(pw, salt, it) {                       // PBKDF2-HMAC-SHA256, 32 byte
+        if (pw.length > 64) pw = sha256(pw);
+        var ip = new Uint8Array(64), op = new Uint8Array(64), i, c;
+        for (i = 0; i < 64; i++) { var x = i < pw.length ? pw[i] : 0; ip[i] = x ^ 0x36; op[i] = x ^ 0x5c; }
+        var Hi = new Int32Array(IV), Ho = new Int32Array(IV), H = new Int32Array(8), buf = new Uint8Array(64);
+        blk(Hi, ip, 0); blk(Ho, op, 0);
+        var u = hmac(pw, cat(salt, [0, 0, 0, 1])), t = new Uint8Array(u);
+        for (c = 1; c < it; c++) {
+            buf.fill(0); buf.set(u); buf[32] = 0x80; buf[62] = 3;        // 64 + 32 byte = 768 bit
+            H.set(Hi); blk(H, buf, 0); out(H, buf, 0);
+            buf.fill(0, 32); buf[32] = 0x80; buf[62] = 3;
+            H.set(Ho); blk(H, buf, 0); out(H, u, 0);
+            for (i = 0; i < 32; i++) t[i] ^= u[i];
+        }
+        return t;
+    }
+    function pbkdf2(pw, salt, it) {
+        var js = function () { return pbkdf2js(pw, salt, it); };
+        var s = null;
+        try { s = window.TTH_KHOA_JS ? null : (window.crypto && window.crypto.subtle) || null; } catch (e) { s = null; }
+        if (s) {
+            try {
+                return s.importKey('raw', pw, { name: 'PBKDF2' }, false, ['deriveBits'])
+                    .then(function (k) { return s.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: salt, iterations: it }, k, 256); })
+                    .then(function (b) { return new Uint8Array(b); }, js);
+            } catch (e) { /* dùng bản thuần JS */ }
+        }
+        return new Promise(function (ok) { setTimeout(function () { ok(js()); }, 30); });
+    }
+    function utf8(s) {
+        if (window.TextEncoder) return new TextEncoder().encode(s);
+        var b = unescape(encodeURIComponent(s)), r = new Uint8Array(b.length);
+        for (var i = 0; i < b.length; i++) r[i] = b.charCodeAt(i);
+        return r;
+    }
+    function deUtf8(a) {
+        if (window.TextDecoder) return new TextDecoder('utf-8').decode(a);
+        var s = '';
+        for (var i = 0; i < a.length; i += 8192) s += String.fromCharCode.apply(null, a.subarray(i, i + 8192));
+        return decodeURIComponent(escape(s));
+    }
+    function b64(s) {
+        var b = atob(s), r = new Uint8Array(b.length);
+        for (var i = 0; i < b.length; i++) r[i] = b.charCodeAt(i);
+        return r;
+    }
+    function normPw(s) {
+        s = String(s == null ? '' : s);
+        if (s.normalize) s = s.normalize('NFC');
+        return s.replace(/^\s+|\s+$/g, '');
+    }
+    // mật khẩu đúng -> {e: khóa giải mã}, sai -> null
+    function moKhoa(pw, cfg) {
+        pw = normPw(pw);
+        if (!pw || !cfg) return Promise.resolve(null);
+        return pbkdf2(utf8(pw), b64(cfg.s), cfg.i).then(function (dk) {
+            var kE = sha256(cat(dk, [0x45])), kM = sha256(cat(dk, [0x4d]));
+            var c = sha256(cat(kM, utf8('tth-sol-check'))), w = b64(cfg.c);
+            for (var i = 0; i < w.length; i++) if (c[i] !== w[i]) return null;
+            return { e: kE };
+        });
+    }
+    function giaiMa(kE, data) {                             // data = nonce(12) ‖ bản mã
+        var n = Math.max(0, data.length - 12), r = new Uint8Array(n), m = new Uint8Array(64), H = new Int32Array(8), ks = new Uint8Array(32);
+        m.set(kE, 0); m.set(data.subarray(0, 12), 32); m[48] = 0x80; m[62] = 0x01; m[63] = 0x80;   // 48 byte = 384 bit
+        for (var j = 0, o = 0; o < n; j++, o += 32) {
+            m[44] = j >>> 24; m[45] = j >>> 16 & 255; m[46] = j >>> 8 & 255; m[47] = j & 255;
+            H.set(IV); blk(H, m, 0); out(H, ks, 0);
+            for (var i = 0; i < 32 && o + i < n; i++) r[o + i] = data[12 + o + i] ^ ks[i];
+        }
+        return r;
+    }
+    window.TTHKhoa = {
+        kiemTra: function (pw, cfg) { return moKhoa(pw, cfg).then(function (k) { return !!k; }); },
+        daMo: function () { return unlocked; }
+    };
+
+    // ---------------- chặn nút xem lời giải tới khi nhập đúng mật khẩu ----------------
+    var unlocked = false, pending = null, box = null, inp = null, err = null, okBtn = null, busy = false, fails = 0, waitUntil = 0;
+    if (!CFG) return;                                       // trang chỉ dùng bộ kiểm tra mật khẩu (vd làm lại đề)
+    var RE_ALL = /(tất cả|toàn bộ)/i, RE_SOL = /(lời giải|đáp án)/i;
+    function isGate(b) {
+        var t = b.textContent || '';
+        if (!(b.closest(CFG.g) || (CFG.r && RE_ALL.test(t) && RE_SOL.test(t)))) return false;
+        var c = b.closest('.slide, .q, .question');            // nút của một câu: chỉ chặn khi câu đó có lời giải bị khóa
+        return c ? !!c.querySelector('[data-sol]') : true;
+    }
+    function moTatCa(kE) {
+        unlocked = true;
+        var ds = [];
+        Array.prototype.forEach.call(document.querySelectorAll('[data-sol]'), function (el) {
+            try { el.innerHTML = deUtf8(giaiMa(kE, b64(el.getAttribute('data-sol')))); }
+            catch (e) { el.innerHTML = '<i>Không giải mã được lời giải.</i>'; }
+            el.removeAttribute('data-sol');
+            if (!el.classList.contains('tex2jax_ignore')) ds.push(el);
+        });
+        if (CFG.t && ds.length) {
+            var go = function () {
+                if (!(window.MathJax && MathJax.startup && MathJax.startup.promise && MathJax.typesetPromise)) { setTimeout(go, 150); return; }
+                MathJax.startup.promise = MathJax.startup.promise
+                    .then(function () { return MathJax.typesetPromise(ds); })
+                    .then(function () { ds.forEach(function (d) { d.setAttribute('data-ts', '1'); }); if (typeof initMedia === 'function') initMedia(); })
+                    .catch(function (e) { console.warn(e); });
+            };
+            go();
+        }
+        try { document.dispatchEvent(new CustomEvent('tth-sol-mo')); } catch (e) { /* trình duyệt cũ */ }
+    }
+    function build() {
+        if (box) return;
+        box = document.createElement('div');
+        box.className = 'lz-lock';
+        box.setAttribute('role', 'dialog');
+        box.setAttribute('aria-modal', 'true');
+        box.innerHTML = '<div class="lz-lock-box"><h4>🔒 Mở khóa lời giải</h4>' +
+            '<p>Nhập mật khẩu của giáo viên để xem ' + (CFG.m === 'exam' || CFG.m === 'quiz' ? 'đáp án và lời giải' : 'lời giải') + '.</p>' +
+            '<input type="password" autocomplete="off" placeholder="Mật khẩu…">' +
+            '<div class="lz-lock-err"></div>' +
+            '<div class="lz-lock-btns"><button type="button" class="cancel">Hủy</button><button type="button" class="ok">Mở khóa</button></div></div>';
+        document.body.appendChild(box);
+        inp = box.querySelector('input');
+        err = box.querySelector('.lz-lock-err');
+        okBtn = box.querySelector('.ok');
+        okBtn.onclick = submit;
+        box.querySelector('.cancel').onclick = close;
+        box.addEventListener('click', function (e) { if (e.target === box) close(); });
+        inp.addEventListener('keydown', function (e) {
+            e.stopPropagation();
+            if (e.key === 'Enter') { e.preventDefault(); submit(); }
+            else if (e.key === 'Escape') { e.preventDefault(); close(); }
+        });
+    }
+    function open(btn) {
+        build();
+        pending = btn;
+        inp.value = ''; inp.classList.remove('bad'); err.textContent = ''; err.className = 'lz-lock-err';
+        box.classList.add('open');
+        setTimeout(function () { try { inp.focus(); } catch (e) {} }, 30);
+    }
+    function close() { if (box) box.classList.remove('open'); pending = null; }
+    function bad(msg) {
+        err.className = 'lz-lock-err';
+        err.textContent = msg;
+        inp.classList.remove('bad'); void inp.offsetWidth; inp.classList.add('bad');
+        try { inp.select(); } catch (e) {}
+    }
+    function submit() {
+        if (busy) return;
+        var now = Date.now();
+        if (now < waitUntil) { bad('Nhập sai nhiều lần. Chờ ' + Math.ceil((waitUntil - now) / 1000) + ' giây rồi thử lại.'); return; }
+        if (!normPw(inp.value)) { bad('Hãy nhập mật khẩu.'); return; }
+        busy = true; okBtn.disabled = true;
+        err.className = 'lz-lock-err wait'; err.textContent = 'Đang kiểm tra…';
+        moKhoa(inp.value, CFG).then(function (k) {
+            busy = false; okBtn.disabled = false;
+            if (!k) {
+                fails++;
+                if (fails >= 5) { fails = 0; waitUntil = Date.now() + 30000; bad('Nhập sai 5 lần. Chờ 30 giây rồi thử lại.'); }
+                else bad('Mật khẩu không đúng!');
+                return;
+            }
+            moTatCa(k.e);
+            var b = pending;
+            close();
+            if (b && document.contains(b)) b.click();          // làm tiếp việc của nút vừa bấm
+        }, function (e) {
+            busy = false; okBtn.disabled = false;
+            bad('Không kiểm tra được mật khẩu: ' + (e && e.message ? e.message : e));
+        });
+    }
+    // pha bắt (capture) chạy TRƯỚC các trình xử lý của trang nên chặn được cả nút gắn trực tiếp / onclick
+    document.addEventListener('click', function (e) {
+        if (unlocked || !e.target || !e.target.closest) return;
+        var b = e.target.closest('button, a, [role="button"], input[type="button"]');
+        if (!b || !isGate(b)) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        open(b);
+    }, true);
+})();
+</script>
+<script>
+(function () {
+    var timer = 0, TAG = { '1': 'TN', '2': 'ĐS', '3': 'TLN', '4': 'TL' };
+    function setText(el, v) { if (el && el.textContent !== v) el.textContent = v; }
+    function renumber() {
+        var secs = document.querySelectorAll('section.part[data-off]');
+        var all = document.querySelectorAll('.question');
+        var shown = {}, tag = {}, per = false;
+        Array.prototype.forEach.call(secs, function (sec) {
+            var off = parseInt(sec.getAttribute('data-off'), 10) || 0;
+            if (sec.getAttribute('data-cont') === '0') per = true;
+            var qs = sec.querySelectorAll('.question');
+            Array.prototype.forEach.call(qs, function (q, i) {
+                var want = String(off + i + 1);
+                setText(q.querySelector('.qno'), want);
+                shown[q.getAttribute('data-id')] = want;
+                tag[q.getAttribute('data-id')] = TAG[sec.getAttribute('data-part')] || '';
+            });
+        });
+        // lưới mục lục (được dựng lại mỗi lần mở): nhãn theo số đã hiển thị
+        var btns = document.querySelectorAll('#tocGrid .tocitem');
+        Array.prototype.forEach.call(btns, function (b, i) {
+            var q = all[i]; if (!q) return;
+            var id = q.getAttribute('data-id'), n = shown[id]; if (!n) return;
+            setText(b, per ? tag[id] + n : n);
+            var t = b.getAttribute('title') || '';
+            var nt = t.replace(/^Câu \d+( \([^)]*\))?/, 'Câu ' + n + (per ? ' (' + tag[id] + ')' : ''));
+            if (nt !== t) b.setAttribute('title', nt);
+        });
+        var lb = document.querySelector('label[for="navNum"]');
+        if (lb && per) { setText(lb, 'Thứ tự'); lb.title = 'Nhảy tới câu thứ n trong toàn bộ đề'; }
+    }
+    function later() { clearTimeout(timer); timer = setTimeout(renumber, 30); }
+    new MutationObserver(later).observe(document.body, { childList: true, subtree: true, characterData: true });
+    document.addEventListener('click', later, true);
+    window.addEventListener('load', later);
+    [100, 500, 1500, 3000].forEach(function (ms) { setTimeout(renumber, ms); });
+    renumber();
+})();
+</script>
+</body>
+</html>
